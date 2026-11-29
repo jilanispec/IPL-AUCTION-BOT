@@ -42,11 +42,13 @@ async def send_auction_player(
         overseas_text = "🇮🇳 Indian"
 
     image_path = prepare_player_image(
+        player.get("url"),
         player.get("image"),
         name,
         country,
         base_price
     )
+    
 
     caption = (
         "🏏 <b>IPL MEGA AUCTION</b>\n"
