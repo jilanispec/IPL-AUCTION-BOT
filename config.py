@@ -5,7 +5,15 @@ import os
 
 #===== BOT TOKEN =====
 
-BOT_TOKEN = os.getenv("BOT_TOKEN")
+from pathlib import Path
+
+BASE_DIR = Path(__file__).resolve().parent
+TOKEN_FILE = BASE_DIR / "bot_token.txt"
+
+BOT_TOKEN = TOKEN_FILE.read_text(encoding="utf-8").strip()
+
+if not BOT_TOKEN:
+    raise RuntimeError("Bot token is missing!")
 
 #===== ADMIN IDS =====
 
@@ -72,49 +80,12 @@ SETTINGS_FILE = os.path.join(
 )
 
 
-#===== PLAYER SETS =====
-
 PLAYER_SETS_FOLDER = os.path.join(
     BASE_DIR,
     "data",
     "mega_auction_sets",
+    "legends_auction_sets",
     "players_sets"
 )
 
 
-#===== PATH CHECK =====
-
-print(
-    "===== PATH CHECK ====="
-)
-
-print(
-    "CONFIG FILE:",
-    os.path.abspath(__file__)
-)
-
-print(
-    "BASE DIR:",
-    BASE_DIR
-)
-
-print(
-    "DATA FOLDER:",
-    DATA_FOLDER
-)
-
-print(
-    "PLAYER SETS FOLDER:",
-    PLAYER_SETS_FOLDER
-)
-
-print(
-    "PLAYER SETS EXISTS:",
-    os.path.exists(
-        PLAYER_SETS_FOLDER
-    )
-)
-
-print(
-    "======================"
-)
