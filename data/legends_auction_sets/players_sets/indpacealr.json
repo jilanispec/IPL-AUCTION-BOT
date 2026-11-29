@@ -1,0 +1,112 @@
+[
+  {
+    "id": 117,
+    "name": "Abhishek Nayar",
+    "role": "All-rounder",
+    "country": "India",
+    "overseas": false,
+    "base_price": 0.5,
+    "set": "IPA",
+    "image": "Abhishek Nayar.jpg",
+    "url": null
+  },
+  {
+    "id": 118,
+    "name": "Ashish Reddy",
+    "role": "All-rounder",
+    "country": "India",
+    "overseas": false,
+    "base_price": 0.5,
+    "set": "IPA",
+    "image": "Ashish Reddy.jpg",
+    "url": null
+  },
+  {
+    "id": 119,
+    "name": "Balachandra Akhil",
+    "role": "All-rounder",
+    "country": "India",
+    "overseas": false,
+    "base_price": 0.5,
+    "set": "IPA",
+    "image": "Balachandra Akhil.jpg",
+    "url": null
+  },
+  {
+    "id": 120,
+    "name": "Harmeet Singh",
+    "role": "All-rounder",
+    "country": "India",
+    "overseas": false,
+    "base_price": 0.5,
+    "set": "IPA",
+    "image": "Harmeet Singh.jpg",
+    "url": null
+  },
+  {
+    "id": 121,
+    "name": "Laxmiratan Shukla",
+    "role": "All-rounder",
+    "country": "India",
+    "overseas": false,
+    "base_price": 0.5,
+    "set": "IPA",
+    "image": "Laxmiratan Shukla.jpg",
+    "url": null
+  },
+  {
+    "id": 122,
+    "name": "Rajat Bhatia",
+    "role": "All-rounder",
+    "country": "India",
+    "overseas": false,
+    "base_price": 0.5,
+    "set": "IPA",
+    "image": "Rajat Bhatia.jpg",
+    "url": null
+  },
+  {
+    "id": 123,
+    "name": "Rajagopal Sathish",
+    "role": "All-rounder",
+    "country": "India",
+    "overseas": false,
+    "base_price": 0.5,
+    "set": "IPA",
+    "image": "Rajagopal Sathish.jpg",
+    "url": null
+  },
+  {
+    "id": 124,
+    "name": "Rishi Dhawan",
+    "role": "All-rounder",
+    "country": "India",
+    "overseas": false,
+    "base_price": 0.5,
+    "set": "IPA",
+    "image": "Rishi Dhawan.jpg",
+    "url": null
+  },
+  {
+    "id": 125,
+    "name": "Stuart Binny",
+    "role": "All-rounder",
+    "country": "India",
+    "overseas": false,
+    "base_price": 0.5,
+    "set": "IPA",
+    "image": "Stuart Binny.jpg",
+    "url": null
+  },
+  {
+    "id": 126,
+    "name": "Vijay Shankar",
+    "role": "All-rounder",
+    "country": "India",
+    "overseas": false,
+    "base_price": 0.5,
+    "set": "IPA",
+    "image": "Vijay Shankar.jpg",
+    "url": null
+  }
+]

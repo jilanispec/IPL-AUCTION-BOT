@@ -1,0 +1,123 @@
+[
+  {
+    "id": 127,
+    "name": "Albie Morkel",
+    "role": "All-rounder",
+    "country": "South Africa",
+    "overseas": true,
+    "base_price": 2,
+    "set": "OPA-1",
+    "image": "Albie Morkel.jpg",
+    "url": null
+  },
+  {
+    "id": 128,
+    "name": "Angelo Mathews",
+    "role": "All-rounder",
+    "country": "Sri Lanka",
+    "overseas": true,
+    "base_price": 2,
+    "set": "OPA-1",
+    "image": "Angelo Mathews.jpg",
+    "url": null
+  },
+  {
+    "id": 129,
+    "name": "Ben Stokes",
+    "role": "All-rounder",
+    "country": "England",
+    "overseas": true,
+    "base_price": 2,
+    "set": "OPA-1",
+    "image": "Ben Stokes.jpg",
+    "url": null
+  },
+  {
+    "id": 130,
+    "name": "Chris Morris",
+    "role": "All-rounder",
+    "country": "South Africa",
+    "overseas": true,
+    "base_price": 2,
+    "set": "OPA-1",
+    "image": "Chris Morris.jpg",
+    "url": null
+  },
+  {
+    "id": 131,
+    "name": "Corey Anderson",
+    "role": "All-rounder",
+    "country": "New Zealand",
+    "overseas": true,
+    "base_price": 2,
+    "set": "OPA-1",
+    "image": "Corey Anderson.jpg",
+    "url": null
+  },
+  {
+    "id": 132,
+    "name": "James Faulkner",
+    "role": "All-rounder",
+    "country": "Australia",
+    "overseas": true,
+    "base_price": 2,
+    "set": "OPA-1",
+    "image": "James Faulkner.jpg",
+    "url": null
+  },
+  {
+    "id": 133,
+    "name": "Mitchell Marsh",
+    "role": "All-rounder",
+    "country": "Australia",
+    "overseas": true,
+    "base_price": 2,
+    "set": "OPA-1",
+    "image": "Mitchell Marsh.jpg",
+    "url": null
+  },
+  {
+    "id": 134,
+    "name": "Moises Henriques",
+    "role": "All-rounder",
+    "country": "Australia",
+    "overseas": true,
+    "base_price": 2,
+    "set": "OPA-1",
+    "image": "Moises Henriques.jpg",
+    "url": null
+  },
+  {
+    "id": 135,
+    "name": "Pat Cummins",
+    "role": "All-rounder",
+    "country": "Australia",
+    "overseas": true,
+    "base_price": 2,
+    "set": "OPA-1",
+    "image": "Pat Cummins.jpg",
+    "url": null
+  },
+  {
+    "id": 136,
+    "name": "Sam Curran",
+    "role": "All-rounder",
+    "country": "England",
+    "overseas": true,
+    "base_price": 2,
+    "set": "OPA-1",
+    "image": "Sam Curran.jpg",
+    "url": null
+  },
+  {
+    "id": 137,
+    "name": "Thisara Perera",
+    "role": "All-rounder",
+    "country": "Sri Lanka",
+    "overseas": true,
+    "base_price": 2,
+    "set": "OPA-1",
+    "image": "Thisara Perera.jpg",
+    "url": null
+  }
+]

@@ -1,0 +1,134 @@
+[
+  {
+    "id": 284,
+    "name": "Ankit Sharma",
+    "role": "Bowler",
+    "country": "India",
+    "overseas": false,
+    "base_price": 0.5,
+    "set": "ISP-2",
+    "image": "Ankit Sharma.jpg",
+    "url": null
+  },
+  {
+    "id": 285,
+    "name": "Bhargav Bhatt",
+    "role": "Bowler",
+    "country": "India",
+    "overseas": false,
+    "base_price": 0.5,
+    "set": "ISP-2",
+    "image": "Bhargav Bhatt.jpg",
+    "url": null
+  },
+  {
+    "id": 286,
+    "name": "Karanveer Singh",
+    "role": "Bowler",
+    "country": "India",
+    "overseas": false,
+    "base_price": 0.5,
+    "set": "ISP-2",
+    "image": "Karanveer Singh.jpg",
+    "url": null
+  },
+  {
+    "id": 287,
+    "name": "KC Cariappa",
+    "role": "Bowler",
+    "country": "India",
+    "overseas": false,
+    "base_price": 0.5,
+    "set": "ISP-2",
+    "image": "KC Cariappa.jpg",
+    "url": null
+  },
+  {
+    "id": 288,
+    "name": "KP Appanna",
+    "role": "Bowler",
+    "country": "India",
+    "overseas": false,
+    "base_price": 0.5,
+    "set": "ISP-2",
+    "image": "KP Appanna.jpg",
+    "url": null
+  },
+  {
+    "id": 289,
+    "name": "Mayank Markande",
+    "role": "Bowler",
+    "country": "India",
+    "overseas": false,
+    "base_price": 0.5,
+    "set": "ISP-2",
+    "image": "Mayank Markande.jpg",
+    "url": null
+  },
+  {
+    "id": 290,
+    "name": "Murali Kartik",
+    "role": "Bowler",
+    "country": "India",
+    "overseas": false,
+    "base_price": 0.5,
+    "set": "ISP-2",
+    "image": "Murali Kartik.jpg",
+    "url": null
+  },
+  {
+    "id": 291,
+    "name": "Rahul Sharma",
+    "role": "Bowler",
+    "country": "India",
+    "overseas": false,
+    "base_price": 0.5,
+    "set": "ISP-2",
+    "image": "Rahul Sharma.jpg",
+    "url": null
+  },
+  {
+    "id": 292,
+    "name": "Ramesh Powar",
+    "role": "Bowler",
+    "country": "India",
+    "overseas": false,
+    "base_price": 0.5,
+    "set": "ISP-2",
+    "image": "Ramesh Powar.jpg",
+    "url": null
+  },
+  {
+    "id": 293,
+    "name": "Shivam Sharma",
+    "role": "Bowler",
+    "country": "India",
+    "overseas": false,
+    "base_price": 0.5,
+    "set": "ISP-2",
+    "image": "Shivam Sharma.jpg",
+    "url": null
+  },
+  {
+    "id": 294,
+    "name": "Shivil Kaushik",
+    "role": "Bowler",
+    "country": "India",
+    "overseas": false,
+    "base_price": 0.5,
+    "set": "ISP-2",
+    "image": "Shivil Kaushik.jpg",
+    "url": null
+  },
+  {
+    "id": 295,
+    "name": "Syed Mohammed",
+    "role": "Bowler",
+    "country": "India",
+    "overseas": false,
+    "base_price": 0.5,
+    "set": "ISP-2",
+    "image": "Syed Mohammed.jpg",
+    "url": null
+  }
+]

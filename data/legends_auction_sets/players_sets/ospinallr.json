@@ -1,0 +1,134 @@
+[
+  {
+    "id": 197,
+    "name": "Andrew Symonds",
+    "role": "All-rounder",
+    "country": "Australia",
+    "overseas": true,
+    "base_price": 1,
+    "set": "OSA",
+    "image": "Andrew Symonds.jpg",
+    "url": null
+  },
+  {
+    "id": 198,
+    "name": "Daniel Vettori",
+    "role": "All-rounder",
+    "country": "New Zealand",
+    "overseas": true,
+    "base_price": 1,
+    "set": "OSA",
+    "image": "Daniel Vettori.jpg",
+    "url": null
+  },
+  {
+    "id": 199,
+    "name": "David Hussey",
+    "role": "All-rounder",
+    "country": "Australia",
+    "overseas": true,
+    "base_price": 1,
+    "set": "OSA",
+    "image": "David Hussey.jpg",
+    "url": null
+  },
+  {
+    "id": 200,
+    "name": "Johan Botha",
+    "role": "All-rounder",
+    "country": "South Africa",
+    "overseas": true,
+    "base_price": 1,
+    "set": "OSA",
+    "image": "Johan Botha.jpg",
+    "url": null
+  },
+  {
+    "id": 201,
+    "name": "JP Duminy",
+    "role": "All-rounder",
+    "country": "South Africa",
+    "overseas": true,
+    "base_price": 1,
+    "set": "OSA",
+    "image": "JP Duminy.jpg",
+    "url": null
+  },
+  {
+    "id": 202,
+    "name": "Liam Livingstone",
+    "role": "All-rounder",
+    "country": "England",
+    "overseas": true,
+    "base_price": 1,
+    "set": "OSA",
+    "image": "Liam Livingstone.jpg",
+    "url": null
+  },
+  {
+    "id": 203,
+    "name": "Marlon Samuels",
+    "role": "All-rounder",
+    "country": "West Indies",
+    "overseas": true,
+    "base_price": 1,
+    "set": "OSA",
+    "image": "Marlon Samuels.jpg",
+    "url": null
+  },
+  {
+    "id": 204,
+    "name": "Moeen Ali",
+    "role": "All-rounder",
+    "country": "England",
+    "overseas": true,
+    "base_price": 1,
+    "set": "OSA",
+    "image": "Moeen Ali.jpg",
+    "url": null
+  },
+  {
+    "id": 205,
+    "name": "Mohammad Nabi",
+    "role": "All-rounder",
+    "country": "Afghanistan",
+    "overseas": true,
+    "base_price": 1,
+    "set": "OSA",
+    "image": "Mohammad Nabi.jpg",
+    "url": null
+  },
+  {
+    "id": 206,
+    "name": "Roelof van der Merwe",
+    "role": "All-rounder",
+    "country": "South Africa",
+    "overseas": true,
+    "base_price": 1,
+    "set": "OSA",
+    "image": "Roelof van der Merwe.jpg",
+    "url": null
+  },
+  {
+    "id": 207,
+    "name": "Sanath Jayasuriya",
+    "role": "All-rounder",
+    "country": "Sri Lanka",
+    "overseas": true,
+    "base_price": 1,
+    "set": "OSA",
+    "image": "Sanath Jayasuriya.jpg",
+    "url": null
+  },
+  {
+    "id": 208,
+    "name": "Shakib Al Hasan",
+    "role": "All-rounder",
+    "country": "Bangladesh",
+    "overseas": true,
+    "base_price": 1,
+    "set": "OSA",
+    "image": "Shakib Al Hasan.jpg",
+    "url": null
+  }
+]

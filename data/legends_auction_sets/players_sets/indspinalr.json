@@ -1,0 +1,200 @@
+[
+  {
+    "id": 179,
+    "name": "Abhishek Sharma",
+    "role": "All-rounder",
+    "country": "India",
+    "overseas": false,
+    "base_price": 2,
+    "set": "ISA",
+    "image": "Abhishek Sharma.jpg",
+    "url": null
+  },
+  {
+    "id": 180,
+    "name": "Ashok Menaria",
+    "role": "All-rounder",
+    "country": "India",
+    "overseas": false,
+    "base_price": 0.5,
+    "set": "ISA",
+    "image": "Ashok Menaria.jpg",
+    "url": null
+  },
+  {
+    "id": 181,
+    "name": "Bipul Sharma",
+    "role": "All-rounder",
+    "country": "India",
+    "overseas": false,
+    "base_price": 0.5,
+    "set": "ISA",
+    "image": "Bipul Sharma.jpg",
+    "url": null
+  },
+  {
+    "id": 182,
+    "name": "Deepak Hooda",
+    "role": "All-rounder",
+    "country": "India",
+    "overseas": false,
+    "base_price": 2,
+    "set": "ISA",
+    "image": "Deepak Hooda.jpg",
+    "url": null
+  },
+  {
+    "id": 183,
+    "name": "Gurkeerat Singh Mann",
+    "role": "All-rounder",
+    "country": "India",
+    "overseas": false,
+    "base_price": 0.5,
+    "set": "ISA",
+    "image": "Gurkeerat Singh Mann.jpg",
+    "url": null
+  },
+  {
+    "id": 184,
+    "name": "Hanuma Vihari",
+    "role": "All-rounder",
+    "country": "India",
+    "overseas": false,
+    "base_price": 0.5,
+    "set": "ISA",
+    "image": "Hanuma Vihari.jpg",
+    "url": null
+  },
+  {
+    "id": 185,
+    "name": "Iqbal Abdulla",
+    "role": "All-rounder",
+    "country": "India",
+    "overseas": false,
+    "base_price": 0.5,
+    "set": "ISA",
+    "image": "Iqbal Abdulla.jpg",
+    "url": null
+  },
+  {
+    "id": 186,
+    "name": "J Suchith",
+    "role": "All-rounder",
+    "country": "India",
+    "overseas": false,
+    "base_price": 0.5,
+    "set": "ISA",
+    "image": "J Suchith.jpg",
+    "url": null
+  },
+  {
+    "id": 187,
+    "name": "Jayant Yadav",
+    "role": "All-rounder",
+    "country": "India",
+    "overseas": false,
+    "base_price": 0.5,
+    "set": "ISA",
+    "image": "Jayant Yadav.jpg",
+    "url": null
+  },
+  {
+    "id": 188,
+    "name": "Krishnappa Gowtham",
+    "role": "All-rounder",
+    "country": "India",
+    "overseas": false,
+    "base_price": 0.5,
+    "set": "ISA",
+    "image": "Krishnappa Gowtham.jpg",
+    "url": null
+  },
+  {
+    "id": 189,
+    "name": "Pardeep Sahu",
+    "role": "All-rounder",
+    "country": "India",
+    "overseas": false,
+    "base_price": 0.5,
+    "set": "ISA",
+    "image": "Pardeep Sahu.jpg",
+    "url": null
+  },
+  {
+    "id": 190,
+    "name": "Parvez Rasool",
+    "role": "All-rounder",
+    "country": "India",
+    "overseas": false,
+    "base_price": 0.5,
+    "set": "ISA",
+    "image": "Parvez Rasool.jpg",
+    "url": null
+  },
+  {
+    "id": 191,
+    "name": "Pawan Negi",
+    "role": "All-rounder",
+    "country": "India",
+    "overseas": false,
+    "base_price": 0.5,
+    "set": "ISA",
+    "image": "Pawan Negi.jpg",
+    "url": null
+  },
+  {
+    "id": 192,
+    "name": "Rahul Tewatia",
+    "role": "All-rounder",
+    "country": "India",
+    "overseas": false,
+    "base_price": 2,
+    "set": "ISA",
+    "image": "Rahul Tewatia.jpg",
+    "url": null
+  },
+  {
+    "id": 193,
+    "name": "Riyan Parag",
+    "role": "All-rounder",
+    "country": "India",
+    "overseas": false,
+    "base_price": 0.5,
+    "set": "ISA",
+    "image": "Riyan Parag.jpg",
+    "url": null
+  },
+  {
+    "id": 194,
+    "name": "Shreyas Gopal",
+    "role": "All-rounder",
+    "country": "India",
+    "overseas": false,
+    "base_price": 0.5,
+    "set": "ISA",
+    "image": "Shreyas Gopal.jpg",
+    "url": null
+  },
+  {
+    "id": 195,
+    "name": "Tirumalasetti Suman",
+    "role": "All-rounder",
+    "country": "India",
+    "overseas": false,
+    "base_price": 0.5,
+    "set": "ISA",
+    "image": "Tirumalasetti Suman.jpg",
+    "url": null
+  },
+  {
+    "id": 196,
+    "name": "Yogesh Nagar",
+    "role": "All-rounder",
+    "country": "India",
+    "overseas": false,
+    "base_price": 0.5,
+    "set": "ISA",
+    "image": "Yogesh Nagar.jpg",
+    "url": null
+  }
+]

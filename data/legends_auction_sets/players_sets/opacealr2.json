@@ -1,0 +1,233 @@
+[
+  {
+    "id": 138,
+    "name": "Azhar Mahmood",
+    "role": "All-rounder",
+    "country": "Pakistan",
+    "overseas": true,
+    "base_price": 0.75,
+    "set": "OPA-2",
+    "image": "Azhar Mahmood.jpg",
+    "url": null
+  },
+  {
+    "id": 139,
+    "name": "Ben Cutting",
+    "role": "All-rounder",
+    "country": "Australia",
+    "overseas": true,
+    "base_price": 0.75,
+    "set": "OPA-2",
+    "image": "Ben Cutting.jpg",
+    "url": null
+  },
+  {
+    "id": 140,
+    "name": "Carlos Brathwaite",
+    "role": "All-rounder",
+    "country": "West Indies",
+    "overseas": true,
+    "base_price": 0.75,
+    "set": "OPA-2",
+    "image": "Carlos Brathwaite.jpg",
+    "url": null
+  },
+  {
+    "id": 141,
+    "name": "Chris Woakes",
+    "role": "All-rounder",
+    "country": "England",
+    "overseas": true,
+    "base_price": 0.75,
+    "set": "OPA-2",
+    "image": "Chris Woakes.jpg",
+    "url": null
+  },
+  {
+    "id": 142,
+    "name": "Colin de Grandhomme",
+    "role": "All-rounder",
+    "country": "New Zealand",
+    "overseas": true,
+    "base_price": 0.75,
+    "set": "OPA-2",
+    "image": "Colin de Grandhomme.jpg",
+    "url": null
+  },
+  {
+    "id": 143,
+    "name": "Dan Christian",
+    "role": "All-rounder",
+    "country": "Australia",
+    "overseas": true,
+    "base_price": 0.75,
+    "set": "OPA-2",
+    "image": "Dan Christian.jpg",
+    "url": null
+  },
+  {
+    "id": 144,
+    "name": "Daniel Sams",
+    "role": "All-rounder",
+    "country": "Australia",
+    "overseas": true,
+    "base_price": 0.75,
+    "set": "OPA-2",
+    "image": "Daniel Sams.jpg",
+    "url": null
+  },
+  {
+    "id": 145,
+    "name": "Darren Sammy",
+    "role": "All-rounder",
+    "country": "West Indies",
+    "overseas": true,
+    "base_price": 0.75,
+    "set": "OPA-2",
+    "image": "Darren Sammy.jpg",
+    "url": null
+  },
+  {
+    "id": 146,
+    "name": "David Wiese",
+    "role": "All-rounder",
+    "country": "Namibia",
+    "overseas": true,
+    "base_price": 0.75,
+    "set": "OPA-2",
+    "image": "David Wiese.jpg",
+    "url": null
+  },
+  {
+    "id": 147,
+    "name": "Jacob Oram",
+    "role": "All-rounder",
+    "country": "New Zealand",
+    "overseas": true,
+    "base_price": 0.75,
+    "set": "OPA-2",
+    "image": "Jacob Oram.jpg",
+    "url": null
+  },
+  {
+    "id": 148,
+    "name": "James Franklin",
+    "role": "All-rounder",
+    "country": "New Zealand",
+    "overseas": true,
+    "base_price": 0.75,
+    "set": "OPA-2",
+    "image": "James Franklin.jpg",
+    "url": null
+  },
+  {
+    "id": 149,
+    "name": "James Hopes",
+    "role": "All-rounder",
+    "country": "Australia",
+    "overseas": true,
+    "base_price": 0.75,
+    "set": "OPA-2",
+    "image": "James Hopes.jpg",
+    "url": null
+  },
+  {
+    "id": 150,
+    "name": "James Neesham",
+    "role": "All-rounder",
+    "country": "New Zealand",
+    "overseas": true,
+    "base_price": 0.75,
+    "set": "OPA-2",
+    "image": "James Neesham.jpg",
+    "url": null
+  },
+  {
+    "id": 151,
+    "name": "Jesse Ryder",
+    "role": "All-rounder",
+    "country": "New Zealand",
+    "overseas": true,
+    "base_price": 0.75,
+    "set": "OPA-2",
+    "image": "Jesse Ryder.jpg",
+    "url": null
+  },
+  {
+    "id": 152,
+    "name": "Jason Holder",
+    "role": "All-rounder",
+    "country": "West Indies",
+    "overseas": true,
+    "base_price": 0.75,
+    "set": "OPA-2",
+    "image": "Jason Holder.jpg",
+    "url": null
+  },
+  {
+    "id": 153,
+    "name": "Kevon Cooper",
+    "role": "All-rounder",
+    "country": "West Indies",
+    "overseas": true,
+    "base_price": 0.75,
+    "set": "OPA-2",
+    "image": "Kevon Cooper.jpg",
+    "url": null
+  },
+  {
+    "id": 154,
+    "name": "Nathan Coulter-Nile",
+    "role": "All-rounder",
+    "country": "Australia",
+    "overseas": true,
+    "base_price": 0.75,
+    "set": "OPA-2",
+    "image": "Nathan Coulter-Nile.jpg",
+    "url": null
+  },
+  {
+    "id": 155,
+    "name": "Ryan McLaren",
+    "role": "All-rounder",
+    "country": "South Africa",
+    "overseas": true,
+    "base_price": 0.75,
+    "set": "OPA-2",
+    "image": "Ryan McLaren.jpg",
+    "url": null
+  },
+  {
+    "id": 156,
+    "name": "Ryan ten Doeschate",
+    "role": "All-rounder",
+    "country": "Netherlands",
+    "overseas": true,
+    "base_price": 0.75,
+    "set": "OPA-2",
+    "image": "Ryan ten Doeschate.jpg",
+    "url": null
+  },
+  {
+    "id": 157,
+    "name": "Tom Curran",
+    "role": "All-rounder",
+    "country": "England",
+    "overseas": true,
+    "base_price": 0.75,
+    "set": "OPA-2",
+    "image": "Tom Curran.jpg",
+    "url": null
+  },
+  {
+    "id": 158,
+    "name": "Wayne Parnell",
+    "role": "All-rounder",
+    "country": "South Africa",
+    "overseas": true,
+    "base_price": 0.75,
+    "set": "OPA-2",
+    "image": "Wayne Parnell.jpg",
+    "url": null
+  }
+]

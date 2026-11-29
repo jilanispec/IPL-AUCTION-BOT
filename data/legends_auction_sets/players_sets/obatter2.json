@@ -1,0 +1,178 @@
+[
+  {
+    "id": 101,
+    "name": "Alex Hales",
+    "role": "Batsman",
+    "country": "England",
+    "overseas": true,
+    "base_price": 0.75,
+    "set": "OSB-2",
+    "image": "Alex Hales.jpg",
+    "url": null
+  },
+  {
+    "id": 102,
+    "name": "Cameron White",
+    "role": "Batsman",
+    "country": "Australia",
+    "overseas": true,
+    "base_price": 0.75,
+    "set": "OSB-2",
+    "image": "Cameron White.jpg",
+    "url": null
+  },
+  {
+    "id": 103,
+    "name": "Colin Ingram",
+    "role": "Batsman",
+    "country": "South Africa",
+    "overseas": true,
+    "base_price": 0.75,
+    "set": "OSB-2",
+    "image": "Colin Ingram.jpg",
+    "url": null
+  },
+  {
+    "id": 104,
+    "name": "Colin Munro",
+    "role": "Batsman",
+    "country": "New Zealand",
+    "overseas": true,
+    "base_price": 0.75,
+    "set": "OSB-2",
+    "image": "Colin Munro.jpg",
+    "url": null
+  },
+  {
+    "id": 105,
+    "name": "Evin Lewis",
+    "role": "Batsman",
+    "country": "West Indies",
+    "overseas": true,
+    "base_price": 0.75,
+    "set": "OSB-2",
+    "image": "Evin Lewis.jpg",
+    "url": null
+  },
+  {
+    "id": 106,
+    "name": "George Bailey",
+    "role": "Batsman",
+    "country": "Australia",
+    "overseas": true,
+    "base_price": 0.75,
+    "set": "OSB-2",
+    "image": "George Bailey.jpg",
+    "url": null
+  },
+  {
+    "id": 107,
+    "name": "Hashim Amla",
+    "role": "Batsman",
+    "country": "South Africa",
+    "overseas": true,
+    "base_price": 0.75,
+    "set": "OSB-2",
+    "image": "Hashim Amla.jpg",
+    "url": null
+  },
+  {
+    "id": 108,
+    "name": "Herschelle Gibbs",
+    "role": "Batsman",
+    "country": "South Africa",
+    "overseas": true,
+    "base_price": 0.75,
+    "set": "OSB-2",
+    "image": "Herschelle Gibbs.jpg",
+    "url": null
+  },
+  {
+    "id": 109,
+    "name": "Jason Roy",
+    "role": "Batsman",
+    "country": "England",
+    "overseas": true,
+    "base_price": 0.75,
+    "set": "OSB-2",
+    "image": "Jason Roy.jpg",
+    "url": null
+  },
+  {
+    "id": 110,
+    "name": "Kevin Pietersen",
+    "role": "Batsman",
+    "country": "England",
+    "overseas": true,
+    "base_price": 0.75,
+    "set": "OSB-2",
+    "image": "Kevin Pietersen.jpg",
+    "url": null
+  },
+  {
+    "id": 111,
+    "name": "Lendl Simmons",
+    "role": "Batsman",
+    "country": "West Indies",
+    "overseas": true,
+    "base_price": 0.75,
+    "set": "OSB-2",
+    "image": "Lendl Simmons.jpg",
+    "url": null
+  },
+  {
+    "id": 112,
+    "name": "Martin Guptill",
+    "role": "Batsman",
+    "country": "New Zealand",
+    "overseas": true,
+    "base_price": 0.75,
+    "set": "OSB-2",
+    "image": "Martin Guptill.jpg",
+    "url": null
+  },
+  {
+    "id": 113,
+    "name": "Owais Shah",
+    "role": "Batsman",
+    "country": "England",
+    "overseas": true,
+    "base_price": 0.75,
+    "set": "OSB-2",
+    "image": "Owais Shah.jpg",
+    "url": null
+  },
+  {
+    "id": 114,
+    "name": "Ricky Ponting",
+    "role": "Batsman",
+    "country": "Australia",
+    "overseas": true,
+    "base_price": 0.75,
+    "set": "OSB-2",
+    "image": "Ricky Ponting.jpg",
+    "url": null
+  },
+  {
+    "id": 115,
+    "name": "Ross Taylor",
+    "role": "Batsman",
+    "country": "New Zealand",
+    "overseas": true,
+    "base_price": 0.75,
+    "set": "OSB-2",
+    "image": "Ross Taylor.jpg",
+    "url": null
+  },
+  {
+    "id": 116,
+    "name": "Stephen Fleming",
+    "role": "Batsman",
+    "country": "New Zealand",
+    "overseas": true,
+    "base_price": 0.75,
+    "set": "OSB-2",
+    "image": "Stephen Fleming.jpg",
+    "url": null
+  }
+]

@@ -1,0 +1,145 @@
+[
+  {
+    "id": 159,
+    "name": "Aditya Tare",
+    "role": "Wicketkeeper",
+    "country": "India",
+    "overseas": false,
+    "base_price": 0.5,
+    "set": "IW",
+    "image": "Aditya Tare.jpg",
+    "url": null
+  },
+  {
+    "id": 160,
+    "name": "Chidhambaram Gautam",
+    "role": "Wicketkeeper",
+    "country": "India",
+    "overseas": false,
+    "base_price": 0.5,
+    "set": "IW",
+    "image": "Chidhambaram Gautam.jpg",
+    "url": null
+  },
+  {
+    "id": 161,
+    "name": "Dishant Yagnik",
+    "role": "Wicketkeeper",
+    "country": "India",
+    "overseas": false,
+    "base_price": 0.5,
+    "set": "IW",
+    "image": "Dishant Yagnik.jpg",
+    "url": null
+  },
+  {
+    "id": 162,
+    "name": "Mahesh Rawat",
+    "role": "Wicketkeeper",
+    "country": "India",
+    "overseas": false,
+    "base_price": 0.5,
+    "set": "IW",
+    "image": "Mahesh Rawat.jpg",
+    "url": null
+  },
+  {
+    "id": 163,
+    "name": "Manvinder Bisla",
+    "role": "Wicketkeeper",
+    "country": "India",
+    "overseas": false,
+    "base_price": 1,
+    "set": "IW",
+    "image": "Manvinder Bisla.jpg",
+    "url": null
+  },
+  {
+    "id": 164,
+    "name": "Naman Ojha",
+    "role": "Wicketkeeper",
+    "country": "India",
+    "overseas": false,
+    "base_price": 1,
+    "set": "IW",
+    "image": "Naman Ojha.jpg",
+    "url": null
+  },
+  {
+    "id": 165,
+    "name": "Nitin Saini",
+    "role": "Wicketkeeper",
+    "country": "India",
+    "overseas": false,
+    "base_price": 0.5,
+    "set": "IW",
+    "image": "Nitin Saini.jpg",
+    "url": null
+  },
+  {
+    "id": 166,
+    "name": "Parthiv Patel",
+    "role": "Wicketkeeper",
+    "country": "India",
+    "overseas": false,
+    "base_price": 1,
+    "set": "IW",
+    "image": "Parthiv Patel.jpg",
+    "url": null
+  },
+  {
+    "id": 167,
+    "name": "Rahul Dravid",
+    "role": "Wicketkeeper",
+    "country": "India",
+    "overseas": false,
+    "base_price": 1,
+    "set": "IW",
+    "image": "Rahul Dravid.jpg",
+    "url": null
+  },
+  {
+    "id": 168,
+    "name": "Sheldon Jackson",
+    "role": "Wicketkeeper",
+    "country": "India",
+    "overseas": false,
+    "base_price": 0.5,
+    "set": "IW",
+    "image": "Sheldon Jackson.jpg",
+    "url": null
+  },
+  {
+    "id": 169,
+    "name": "Shreevats Goswami",
+    "role": "Wicketkeeper",
+    "country": "India",
+    "overseas": false,
+    "base_price": 0.5,
+    "set": "IW",
+    "image": "Shreevats Goswami.jpg",
+    "url": null
+  },
+  {
+    "id": 170,
+    "name": "Srikar Bharat",
+    "role": "Wicketkeeper",
+    "country": "India",
+    "overseas": false,
+    "base_price": 0.5,
+    "set": "IW",
+    "image": "Srikar Bharat.jpg",
+    "url": null
+  },
+  {
+    "id": 171,
+    "name": "Wriddhiman Saha",
+    "role": "Wicketkeeper",
+    "country": "India",
+    "overseas": false,
+    "base_price": 1,
+    "set": "IW",
+    "image": "Wriddhiman Saha.jpg",
+    "url": null
+  }
+]
