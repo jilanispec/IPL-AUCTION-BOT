@@ -1,22 +1,24 @@
-# ====== IMPORTS ======
+            # ====== IMPORTS ======
 
 import os
 import json
 import time
 
 from aiogram import Router, F
-
+from aiogram.exceptions import TelegramBadRequest
+from aiogram.fsm.context import FSMContext
+from aiogram.fsm.state import State, StatesGroup
 from aiogram.types import (
     CallbackQuery,
     InlineKeyboardMarkup,
     InlineKeyboardButton,
-    Message
+    Message,
 )
 
 from config import (
     DATA_FOLDER,
     TOURNAMENTS_FILE,
-    TOURSETS_FOLDER
+    TOURSETS_FOLDER,
 )
 
 from auction.manager import (
@@ -26,20 +28,19 @@ from auction.manager import (
     set_chat_context,
     save_restore_snapshot,
     get_teams,
+    format_search_player_card,
+    search_context_allowed,
+    get_specific_player_card,
+    search_context_allowed,
+    
 )
-
-from aiogram.exceptions import TelegramBadRequest
 
 from storage.json_manager import (
     load_json,
-    save_json
+    save_json,
 )
 
-from aiogram.fsm.context import FSMContext
-from aiogram.fsm.state import State, StatesGroup
-
 from bot.commands import TournamentSetLimitState
-
 
 from utils.helpers import is_admin, is_group
 
@@ -50,6 +51,7 @@ from bot.keyboards import (
 
 from auction.timer import start_player_timer
 
+    
 #===== SET STATUS REFRESH =====
 
 SET_STATUS_REFRESH_COOLDOWN = 10
@@ -3955,8 +3957,54 @@ async def tournament_auction_start_callback(
 
             
             
-            
-            
-            
-            
-            
+# =====================================================
+# SPECIFIC SEARCH RESULT BUTTON CALLBACK
+# =====================================================
+
+@router.callback_query(F.data.startswith("srchspecific:"))
+async def search_specific_player_callback(callback: CallbackQuery):
+    if not callback.message or not callback.from_user:
+        await callback.answer()
+        return
+
+    if not search_context_allowed(callback.message.chat.id, callback.message.chat.type):
+        await callback.answer("This chat cannot use this command.", show_alert=True)
+        return
+
+    if not is_admin(callback.from_user.id):
+        await callback.answer("Only authorized bot admins can do this.", show_alert=True)
+        return
+
+    parts = (callback.data or "").split(":")
+    # Supports both:
+    # srchspecific:<mode_code>:<set_name>:<pid>:<row_index>
+    # srchspecific:<mode_code>:<pid>:<row_index>
+    if len(parts) == 5:
+        _, mode_code, set_name, raw_id, raw_idx = parts
+        row_index = int(raw_idx) if raw_idx.isdigit() else None
+    elif len(parts) == 4:
+        _, mode_code, raw_id, raw_idx = parts
+        set_name = None
+        row_index = int(raw_idx) if raw_idx.isdigit() else None
+    else:
+        await callback.answer("Invalid selection.", show_alert=True)
+        return
+
+    card = get_specific_player_card(
+        mode_code,
+        raw_id,
+        set_name=set_name,
+        row_index=row_index,
+    )
+
+    if not card:
+        await callback.answer("Player not found in set.", show_alert=True)
+        return
+
+    try:
+        await callback.message.edit_text(card)
+    except Exception:
+        await callback.message.answer(card)
+
+    await callback.answer()
+   
