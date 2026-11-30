@@ -260,7 +260,22 @@ async def auto_message_loop(bot):
 
         await asyncio.sleep(13 * 60)
 
-        
+#===== ID FINDING ======
+
+@router.message(Command("id"))
+async def id_command(message: Message):
+    if message.reply_to_message and message.reply_to_message.from_user:
+        replied_user = message.reply_to_message.from_user
+        first_name = escape(replied_user.first_name or "User")
+        await message.reply(
+            f"🆔 User {first_name}'s   ID:- <code>{replied_user.id}</code>"
+        )
+        return
+
+    await message.reply(
+        f"🆔 This Chat ID :- <code>{message.chat.id}</code>"
+    )
+            
 
 #===== START =====
 
