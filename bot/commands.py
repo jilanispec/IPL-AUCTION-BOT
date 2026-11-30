@@ -1,69 +1,50 @@
-#===== IMPORTS =====
+# ===== IMPORTS =====
 
 import os
 import time
 import asyncio
-import time
 import math
 import random
 import string
 import uuid
 import json
-from aiogram import Bot
-
-
-from aiogram.fsm.context import FSMContext
-from aiogram.fsm.state import State, StatesGroup
-
-# Only this group and private chats can use /add_pl
-ADD_PLAYER_ALLOWED_GROUP_ID = 1001234567890
-
-
 from html import escape
 
-
-from aiogram import Router , F
-from aiogram.filters import Command
-
+from aiogram import Bot, Router, F
+from aiogram.exceptions import TelegramBadRequest
+from aiogram.filters import Command, CommandObject
+from aiogram.fsm.context import FSMContext
+from aiogram.fsm.state import State, StatesGroup
 from aiogram.types import (
     Message,
     CallbackQuery,
     InlineKeyboardMarkup,
     InlineKeyboardButton,
-    FSInputFile
+    FSInputFile,
 )
 
-from aiogram.exceptions import TelegramBadRequest
+from aiogram.filters import Command, CommandObject
 
-from aiogram.fsm.context import FSMContext
-from aiogram.fsm.state import State, StatesGroup
+# Only this group and private chats can use /add_pl
+ADD_PLAYER_ALLOWED_GROUP_ID = 1001234567890
 
-#===== TOURNAMENT SET LIMIT STATES =====
+
+# ===== TOURNAMENT SET LIMIT STATES =====
 
 class TournamentSetLimitState(StatesGroup):
-
     waiting_custom_size = State()
-
     waiting_base_price = State()
-    
-    
-#========↑^^^^^^^^ 
 
+
+# ========↑^^^^^^^^
 
 from auction.timer import (
     start_player_timer,
-    cancel_player_timer
+    cancel_player_timer,
 )
-
-from auction.manager import (
-    get_auction,
-    save_auction
-)
-
 
 from utils.image_helper import (
     prepare_player_image,
-
     LOGO_IMAGE_URL,
     RESUMED_IMAGE_URL,
     PAUSED_IMAGE_URL,
@@ -74,20 +55,19 @@ from utils.image_helper import (
     NORMAL_AUCTION_IMAGE_URL,
     SQUAD_IMAGE_URL,
     SOLD_IMAGE_URL,
-    UNSOLD_IMAGE_URL
+    UNSOLD_IMAGE_URL,
 )
 
 from storage.json_manager import (
     load_json,
-    save_json
+    save_json,
 )
-
 
 from config import (
     AUCTION_FILE,
     DATA_FOLDER,
     TOURNAMENTS_FILE,
-    TOURSETS_FOLDER
+    TOURSETS_FOLDER,
 )
 
 from bot.keyboards import (
@@ -95,7 +75,7 @@ from bot.keyboards import (
     auction_keyboard,
     sets_home_keyboard,
     check_dm_keyboard,
-    group_start_keyboard
+    group_start_keyboard,
 )
 
 from auction.manager import (
@@ -121,17 +101,21 @@ from auction.manager import (
     SQUAD_SETUP_TIMEOUT,
     PLAYER_SETS_FOLDER,
     restore_auction,
-
+    search_results_keyboard,
+    format_search_player_card,
+    get_specific_player_card,
+    normalize_search_mode,
+    search_context_allowed,
+    search_players_in_mode,
+    
+        
 )
 
 from utils.helpers import (
     is_admin,
-    is_group
+    is_group,
 )
 
-from auction.timer import (
-    start_player_timer
-)
 
 
 
@@ -5042,14 +5026,693 @@ async def add_player_country(
     )     
      
    
-#===== CUSTOM EMOJI TEST =====
-CUSTOM_EMOJI_ID = "6120396953067987320"
-@router.message(Command("emoji_test"))
-async def emoji_test(message: Message):
-    await message.reply(
-        f'<tg-emoji emoji-id="{CUSTOM_EMOJI_ID}">🏏</tg-emoji>',
-        parse_mode="HTML"
+   
+# =====================================================
+# REMOVE PLAYER FLOW
+# =====================================================
+
+REMOVE_PLAYER_ALLOWED_GROUP_ID =-1004412945197 
+
+
+class RemovePlayerState(StatesGroup):
+    choosing_mode = State()
+    choosing_set = State()
+    waiting_query = State()
+    confirming_remove = State()
+
+
+def remove_player_context_allowed(chat_id, chat_type):
+    if chat_type == "private":
+        return True
+
+    return (
+        chat_type in ("group", "supergroup")
+        and chat_id == REMOVE_PLAYER_ALLOWED_GROUP_ID
     )
+
+
+def remove_player_mode_keyboard():
+    return InlineKeyboardMarkup(
+        inline_keyboard=[
+            [
+                InlineKeyboardButton(
+                    text="🏏 Mega",
+                    callback_data="rmpl:mode:mega",
+                ),
+                InlineKeyboardButton(
+                    text="👑 Legends",
+                    callback_data="rmpl:mode:legends",
+                ),
+            ],
+            [
+                InlineKeyboardButton(
+                    text="❌ Cancel",
+                    callback_data="rmpl:cancel",
+                )
+            ],
+        ]
+    )
+
+
+def remove_player_set_keyboard(sets):
+    buttons = []
+
+    for index, set_name in enumerate(sets):
+        buttons.append([
+            InlineKeyboardButton(
+                text=f"📦 {set_name}",
+                callback_data=f"rmpl:set:{index}",
+            )
+        ])
+
+    buttons.append([
+        InlineKeyboardButton(
+            text="🔍 Search All Sets",
+            callback_data="rmpl:set:all",
+        )
+    ])
+    buttons.append([
+        InlineKeyboardButton(
+            text="❌ Cancel",
+            callback_data="rmpl:cancel",
+        )
+    ])
+
+    return InlineKeyboardMarkup(inline_keyboard=buttons)
+
+
+def remove_player_confirm_keyboard():
+    return InlineKeyboardMarkup(
+        inline_keyboard=[
+            [
+                InlineKeyboardButton(
+                    text="🗑 Confirm Remove",
+                    callback_data="rmpl:confirm:yes",
+                ),
+                InlineKeyboardButton(
+                    text="↩️ Keep Player",
+                    callback_data="rmpl:confirm:no",
+                ),
+            ],
+            [
+                InlineKeyboardButton(
+                    text="❌ Cancel",
+                    callback_data="rmpl:cancel",
+                )
+            ],
+        ]
+    )
+
+
+def _normalize_player_id(raw_id):
+    if isinstance(raw_id, bool):
+        return None
+    if isinstance(raw_id, int):
+        return raw_id
+    if isinstance(raw_id, str) and raw_id.strip().isdigit():
+        return int(raw_id.strip())
+    return None
+
+
+def find_matching_players(folder, query, target_set=None):
+    """
+    Search one set or all JSON sets in `folder` by numeric ID or case-insensitive name.
+    Returns: (matches, error_message)
+      each match is a dict: {
+          "set_name": str,
+          "file_path": str,
+          "index": int,
+          "player": dict,
+      }
+    """
+    cleaned = query.strip()
+    if not cleaned:
+        return [], "Empty search query."
+
+    is_numeric_query = cleaned.isascii() and cleaned.isdigit()
+    numeric_target = int(cleaned) if is_numeric_query else None
+    name_target = cleaned.casefold()
+
+    if target_set:
+        filenames = [f"{target_set}.json"]
+    else:
+        try:
+            filenames = sorted(
+                [
+                    f
+                    for f in os.listdir(folder)
+                    if f.lower().endswith(".json")
+                    and os.path.isfile(os.path.join(folder, f))
+                ],
+                key=str.casefold,
+            )
+        except OSError as exc:
+            return [], f"Could not read player sets folder: {exc}"
+
+    matches = []
+
+    for filename in filenames:
+        file_path = os.path.join(folder, filename)
+        if not os.path.isfile(file_path):
+            continue
+
+        try:
+            with open(file_path, "r", encoding="utf-8") as file:
+                players = json.load(file)
+        except (OSError, json.JSONDecodeError) as exc:
+            return [], f"Could not read {filename}: {exc}"
+
+        if not isinstance(players, list):
+            return [], f"{filename} does not contain a JSON player list."
+
+        set_name = os.path.splitext(filename)[0]
+
+        for idx, player in enumerate(players):
+            if not isinstance(player, dict):
+                continue
+
+            pid = _normalize_player_id(player.get("id"))
+            pname = str(player.get("name", "")).strip().casefold()
+
+            matched = False
+            if is_numeric_query and pid == numeric_target:
+                matched = True
+            elif not is_numeric_query and pname == name_target:
+                matched = True
+
+            if matched:
+                matches.append({
+                    "set_name": set_name,
+                    "file_path": file_path,
+                    "index": idx,
+                    "player": player,
+                })
+
+    return matches, None
+
+
+def _format_player_summary(mode, set_name, player):
+    pid = player.get("id", "N/A")
+    name = player.get("name", "Unknown")
+    role = player.get("role", "N/A")
+    country = player.get("country", "N/A")
+    overseas = player.get("overseas", "N/A")
+    image = player.get("image") or "None"
+
+    raw_price = player.get("base_price")
+    if isinstance(raw_price, (int, float)) and not isinstance(raw_price, bool):
+        price_text = f"₹{float(raw_price):.2f} Cr"
+    else:
+        price_text = str(raw_price) if raw_price is not None else "N/A"
+
+    return (
+        f"🔢 ID: <code>{pid}</code>\n"
+        f"👤 Name: <b>{name}</b>\n"
+        f"🏏 Mode: <b>{mode.title()}</b>\n"
+        f"📦 Set: <b>{set_name}</b>\n"
+        f"🎯 Role: <b>{role}</b>\n"
+        f"💰 Base price: <b>{price_text}</b>\n"
+        f"🌎 Nationality: <b>{country}</b>\n"
+        f"🌍 Overseas: <b>{overseas}</b>\n"
+        f"🖼 Image: <code>{image}</code>"
+    )
+
+
+# =====================================================
+# /REMOVE_PL COMMAND
+# =====================================================
+
+@router.message(Command("remove_pl"))
+async def remove_player_start(
+    message: Message,
+    state: FSMContext,
+):
+    if not message.from_user:
+        return
+
+    if not remove_player_context_allowed(
+        message.chat.id,
+        message.chat.type,
+    ):
+        await message.reply(
+            "❌ Use /remove_pl in private chat or the configured group."
+        )
+        return
+
+    if not is_admin(message.from_user.id):
+        await message.reply(
+            "❌ Only authorized bot admins can remove players."
+        )
+        return
+
+    await state.clear()
+    await state.set_state(RemovePlayerState.choosing_mode)
+
+    await message.answer(
+        "🗑 <b>REMOVE PLAYER</b>\n\n"
+        "First, choose the auction mode:",
+        reply_markup=remove_player_mode_keyboard(),
+    )
+
+
+# =====================================================
+# CALLBACKS: MODE, SET, CONFIRM, CANCEL
+# =====================================================
+
+@router.callback_query(F.data.startswith("rmpl:"))
+async def remove_player_callbacks(
+    callback: CallbackQuery,
+    state: FSMContext,
+):
+    if not callback.message or not callback.from_user:
+        await callback.answer()
+        return
+
+    if not remove_player_context_allowed(
+        callback.message.chat.id,
+        callback.message.chat.type,
+    ):
+        await callback.answer(
+            "This chat cannot use this command.",
+            show_alert=True,
+        )
+        return
+
+    if not is_admin(callback.from_user.id):
+        await callback.answer(
+            "Only authorized bot admins can do this.",
+            show_alert=True,
+        )
+        return
+
+    data = callback.data or ""
+
+    # ---------------- CANCEL ----------------
+    if data == "rmpl:cancel":
+        await state.clear()
+        await callback.message.edit_text(
+            "❌ Remove-player process cancelled."
+        )
+        await callback.answer()
+        return
+
+    # ---------------- CHOOSE MODE ----------------
+    if data.startswith("rmpl:mode:"):
+        mode = data.split(":")[2]
+
+        if mode not in ("mega", "legends"):
+            await callback.answer("Invalid mode.", show_alert=True)
+            return
+
+        folder = add_player_mode_folder(mode)
+
+        if not folder or not os.path.isdir(folder):
+            await callback.answer(
+                "Player sets folder not found.",
+                show_alert=True,
+            )
+            return
+
+        sets = sorted(
+            [
+                os.path.splitext(filename)[0]
+                for filename in os.listdir(folder)
+                if filename.lower().endswith(".json")
+                and os.path.isfile(os.path.join(folder, filename))
+            ],
+            key=str.casefold,
+        )
+
+        if not sets:
+            await state.clear()
+            await callback.message.edit_text(
+                f"❌ No player sets found for {mode.title()}."
+            )
+            await callback.answer()
+            return
+
+        await state.update_data(
+            mode=mode,
+            available_sets=sets,
+        )
+        await state.set_state(RemovePlayerState.choosing_set)
+
+        await callback.message.edit_text(
+            f"🏏 Mode: <b>{mode.title()}</b>\n\n"
+            "Choose the set containing the player, or search all sets:",
+            reply_markup=remove_player_set_keyboard(sets),
+        )
+        await callback.answer()
+        return
+
+    # ---------------- CHOOSE SET ----------------
+    if data.startswith("rmpl:set:"):
+        if await state.get_state() != RemovePlayerState.choosing_set.state:
+            await callback.answer(
+                "This step has expired. Use /remove_pl again.",
+                show_alert=True,
+            )
+            return
+
+        raw_target = data.split(":")[2]
+        stored = await state.get_data()
+        mode = stored.get("mode")
+        sets = stored.get("available_sets", [])
+
+        if raw_target == "all":
+            target_set = None
+            set_label = "All Sets"
+        else:
+            try:
+                set_index = int(raw_target)
+            except ValueError:
+                await callback.answer("Invalid set.", show_alert=True)
+                return
+
+            if not 0 <= set_index < len(sets):
+                await callback.answer("Set not found.", show_alert=True)
+                return
+
+            target_set = sets[set_index]
+            set_label = target_set
+
+        await state.update_data(
+            target_set=target_set,
+            set_label=set_label,
+        )
+        await state.set_state(RemovePlayerState.waiting_query)
+
+        await callback.message.edit_text(
+            f"🏏 Mode: <b>{mode.title()}</b>\n"
+            f"📦 Scope: <b>{set_label}</b>\n\n"
+            "Send the <b>Player ID</b> (number) or <b>exact Player Name</b> "
+            "to remove."
+        )
+        await callback.answer()
+        return
+
+    # ---------------- CONFIRM REMOVE ----------------
+    if data in ("rmpl:confirm:yes", "rmpl:confirm:no"):
+        if await state.get_state() != RemovePlayerState.confirming_remove.state:
+            await callback.answer(
+                "This step has expired. Use /remove_pl again.",
+                show_alert=True,
+            )
+            return
+
+        if data == "rmpl:confirm:no":
+            await state.clear()
+            await callback.message.edit_text(
+                "↩️ Removal aborted. Player was kept in the set."
+            )
+            await callback.answer("Kept player.")
+            return
+
+        details = await state.get_data()
+        mode = details.get("mode")
+        file_path = details.get("file_path")
+        set_name = details.get("set_name")
+        expected_id = details.get("expected_id")
+        expected_name = details.get("expected_name")
+
+        if not file_path or not set_name:
+            await state.clear()
+            await callback.message.edit_text(
+                "❌ Removal data expired. Run /remove_pl again."
+            )
+            await callback.answer()
+            return
+
+        try:
+            with open(file_path, "r", encoding="utf-8") as file:
+                players = json.load(file)
+        except (OSError, json.JSONDecodeError) as exc:
+            await state.clear()
+            await callback.message.edit_text(
+                f"❌ Could not read <b>{set_name}</b>. No changes made.\n{exc}"
+            )
+            await callback.answer()
+            return
+
+        if not isinstance(players, list):
+            await state.clear()
+            await callback.message.edit_text(
+                "❌ Target JSON file is not a player list. No changes made."
+            )
+            await callback.answer()
+            return
+
+        # Locate player safely at save time rather than trusting stale index.
+        remove_index = None
+        removed_player = None
+
+        for idx, item in enumerate(players):
+            if not isinstance(item, dict):
+                continue
+            item_id = _normalize_player_id(item.get("id"))
+            item_name = str(item.get("name", "")).strip()
+
+            if expected_id is not None and item_id == expected_id:
+                remove_index = idx
+                removed_player = item
+                break
+            if expected_id is None and item_name.casefold() == str(expected_name).casefold():
+                remove_index = idx
+                removed_player = item
+                break
+
+        if remove_index is None or removed_player is None:
+            await state.clear()
+            await callback.message.edit_text(
+                "⚠️ Player was already removed or no longer found in "
+                f"<b>{set_name}</b>."
+            )
+            await callback.answer()
+            return
+
+        players.pop(remove_index)
+
+        try:
+            save_json(file_path, players)
+        except Exception as exc:
+            print("REMOVE PLAYER SAVE ERROR:", repr(exc))
+            await state.clear()
+            await callback.message.answer(
+                "❌ Failed to save changes. Check the bot logs."
+            )
+            await callback.answer()
+            return
+
+        await state.clear()
+
+        await callback.message.edit_text(
+            "✅ <b>PLAYER REMOVED SUCCESSFULLY</b>\n\n"
+            + _format_player_summary(mode, set_name, removed_player)
+        )
+        await callback.answer("Player removed.")
+        return
+
+    await callback.answer()
+
+
+# =====================================================
+# PLAYER QUERY (ID OR NAME)
+# =====================================================
+
+@router.message(RemovePlayerState.waiting_query)
+async def remove_player_get_query(
+    message: Message,
+    state: FSMContext,
+):
+    if not message.from_user:
+        return
+
+    if not remove_player_context_allowed(message.chat.id, message.chat.type):
+        await state.clear()
+        return
+
+    if not is_admin(message.from_user.id):
+        await state.clear()
+        return
+
+    query = (message.text or "").strip()
+
+    if not query or query.startswith("/"):
+        await message.reply(
+            "❌ Send a valid Player ID (e.g., <code>251</code>) "
+            "or exact Player Name."
+        )
+        return
+
+    details = await state.get_data()
+    mode = details.get("mode")
+    target_set = details.get("target_set")
+    folder = add_player_mode_folder(mode)
+
+    if not folder:
+        await state.clear()
+        await message.reply("❌ Auction mode was lost. Run /remove_pl again.")
+        return
+
+    matches, error = find_matching_players(folder, query, target_set=target_set)
+
+    if error:
+        await state.clear()
+        await message.reply(f"❌ Could not search sets safely.\n\n{error}")
+        return
+
+    if not matches:
+        await message.reply(
+            f"❌ No player matching <code>{query}</code> found in "
+            f"<b>{details.get('set_label') or mode.title()}</b>.\n"
+            "Try another ID or exact name, or send /remove_pl to restart."
+        )
+        return
+
+    if len(matches) > 1:
+        found_lines = [
+            f"• <b>{m['player'].get('name')}</b> "
+            f"(ID: <code>{m['player'].get('id')}</code>) in <b>{m['set_name']}</b>"
+            for m in matches[:10]
+        ]
+        await message.reply(
+            f"⚠️ Found {len(matches)} matching players:\n\n"
+            + "\n".join(found_lines)
+            + "\n\nSend the exact <b>Player ID</b> to target a single player."
+        )
+        return
+
+    match = matches[0]
+    player = match["player"]
+    pid = _normalize_player_id(player.get("id"))
+    pname = str(player.get("name", "")).strip()
+
+    await state.update_data(
+        file_path=match["file_path"],
+        set_name=match["set_name"],
+        expected_id=pid,
+        expected_name=pname,
+    )
+    await state.set_state(RemovePlayerState.confirming_remove)
+
+    await message.answer(
+        "⚠️ <b>CONFIRM PLAYER REMOVAL</b>\n\n"
+        + _format_player_summary(mode, match["set_name"], player)
+        + "\n\nRemove this player permanently from the JSON file?",
+        reply_markup=remove_player_confirm_keyboard(),
+    )
+    
+    
+# =====================================================
+# /SEARCH COMMAND (<name or id> <mega/legends>)
+# =====================================================
+
+@router.message(Command("search"))
+async def search_player_command(
+    message: Message,
+    command: CommandObject,
+):
+    if not message.from_user:
+        return
+
+    if not search_context_allowed(message.chat.id, message.chat.type):
+        await message.reply("❌ Use /search in private chat or the mods group.")
+        return
+
+    if not is_admin(message.from_user.id):
+        await message.reply("❌ Only authorized bot admins can search players.")
+        return
+
+    raw_args = (command.args or "").strip()
+    parts = raw_args.rsplit(maxsplit=1)
+
+    if len(parts) != 2:
+        await message.reply(
+            "🔍 <b>SEARCH PLAYER</b>\n\n"
+            "Syntax:\n"
+            "<code>/search &lt;name or id&gt; &lt;mega/legends&gt;</code>\n\n"
+            "Examples:\n"
+            "• <code>/search 17 legends</code>\n"
+            "• <code>/search dhoni legends</code> (min 4 letters for name)"
+        )
+        return
+
+    query, raw_mode = parts[0].strip(), parts[1].strip()
+    mode_label, matches, error = search_players_in_mode(query, raw_mode)
+
+    if error:
+        await message.reply(error)
+        return
+
+    if not matches:
+        await message.reply(
+            f"❌ No player found matching <code>{query}</code> in <b>{mode_label}</b>."
+        )
+        return
+
+    if len(matches) == 1:
+        only = matches[0]
+        await message.reply(
+            format_search_player_card(only["mode"], only["set_name"], only["player"])
+        )
+        return
+
+    await message.reply(
+        f"📋 Found {len(matches)} players matching {query}.\n"
+        "Select a player:",
+        reply_markup=search_results_keyboard(matches),
+    )
+
+
+# =====================================================
+# SPECIFIC PLAYER LOOKUP COMMAND (/find_pl <mode> <id> [set])
+# =====================================================
+
+@router.message(Command("find_pl"))
+async def find_specific_player_command(
+    message: Message,
+    command: CommandObject,
+):
+    if not message.from_user:
+        return
+
+    if not search_context_allowed(message.chat.id, message.chat.type):
+        await message.reply("❌ Use /find_pl in private chat or the mods group.")
+        return
+
+    if not is_admin(message.from_user.id):
+        await message.reply("❌ Only authorized bot admins can search players.")
+        return
+
+    tokens = (command.args or "").strip().split()
+    if len(tokens) < 2:
+        await message.reply(
+            "🎯 <b>SPECIFIC PLAYER LOOKUP</b>\n\n"
+            "Syntax:\n"
+            "<code>/find_pl &lt;mega/legends&gt; &lt;id&gt; [set_name]</code>"
+        )
+        return
+
+    mode_info = normalize_search_mode(tokens[0])
+    if not mode_info:
+        await message.reply("❌ Mode must be <code>mega</code> or <code>legends</code>.")
+        return
+
+    _, mode_code, _ = mode_info
+    player_id = tokens[1]
+    set_name = tokens[2] if len(tokens) >= 3 else None
+
+    card = get_specific_player_card(mode_code, player_id, set_name=set_name)
+    if not card:
+        await message.reply(f"❌ Player ID <code>{player_id}</code> not found.")
+        return
+
+    await message.reply(card)
+
+         
+
+    
+
   
 #===== GET CUSTOM EMOJI ID =====
 
