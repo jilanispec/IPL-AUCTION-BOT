@@ -3952,14 +3952,21 @@ async def botstats_command(
     mega_sets = 0
     legends_sets = 0
 
-    #===== MEGA AUCTION SETS =====
+
+    #===== LEGENDS AUCTION SETS =====
 
     try:
 
+        mega_sets_folder = os.path.join(
+            DATA_FOLDER,
+            "mega_auction_sets",
+            "players_sets"
+        )
+
         mega_files = [
             filename
-           for filename in os.listdir(
-                PLAYER_SETS_FOLDER
+            for filename in os.listdir(
+                mega_sets_folder
             )
             if filename.lower().endswith(
                 ".json"
@@ -3974,9 +3981,9 @@ async def botstats_command(
 
         print(
             "MEGA SET COUNT ERROR:",
-            e
+        e
         )
-
+        
 
     #===== LEGENDS AUCTION SETS =====
 
