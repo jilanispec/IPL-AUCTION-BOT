@@ -1,9 +1,11 @@
-# ====== IMPORTS ======
-
 import os
+import json
 import random
 import uuid
 import math
+
+from aiogram.fsm.state import State, StatesGroup
+from aiogram.types import InlineKeyboardButton, InlineKeyboardMarkup
 
 from config import (
     AUCTION_FILE,
@@ -15,6 +17,10 @@ from storage.json_manager import (
     load_json,
     save_json,
 )
+
+from utils.image_helper import resolve_search_player_image
+
+from utils.image_helper import get_player_image_url
 
 
 # ====== AUCTION HISTORY FILE ======
@@ -2350,3 +2356,269 @@ def complete_unsold_player(
             "Unknown"
         )
     }
+    
+# =====================================================
+# SEARCH PLAYER HELPERS (MANAGER)
+# =====================================================
+
+MODS_GROUP = -1004412945197
+
+
+def search_context_allowed(chat_id, chat_type):
+    if chat_type == "private":
+        return True
+    return chat_type in ("group", "supergroup") and chat_id == MODS_GROUP
+
+
+def _search_normalize_id(raw_id):
+    if isinstance(raw_id, bool):
+        return None
+    if isinstance(raw_id, int):
+        return raw_id
+    if isinstance(raw_id, str) and raw_id.strip().isdigit():
+        return int(raw_id.strip())
+    return None
+
+
+def normalize_search_mode(raw_mode):
+    """
+    Normalize user mode input to ('Mega', 'M', folder_path) or None.
+    Accepts 'mega', 'legend', 'legends'.
+    """
+    cleaned = str(raw_mode or "").strip().casefold()
+    if cleaned == "mega":
+        return (
+            "Mega",
+            "M",
+            os.path.join(DATA_FOLDER, "mega_auction_sets", "players_sets"),
+        )
+    if cleaned in ("legend", "legends"):
+        return (
+            "Legends",
+            "L",
+            os.path.join(DATA_FOLDER, "legends_auction_sets", "players_sets"),
+        )
+    return None
+
+
+def search_players_in_mode(raw_query, raw_mode):
+    """
+    Search a single mode ('mega' or 'legends'/'legend') by exact numeric ID
+    or partial case-insensitive name (min 4 characters).
+    Returns: (mode_label, matches, error_message)
+    """
+    mode_info = normalize_search_mode(raw_mode)
+    if not mode_info:
+        return (
+            None,
+            [],
+            "❌ Mode must be <code>mega</code> or <code>legends</code>.\n"
+            "Usage: <code>/search &lt;name or id&gt; &lt;mega/legends&gt;</code>",
+        )
+
+    mode_label, mode_code, folder = mode_info
+    query = (raw_query or "").strip()
+
+    if not query:
+        return (
+            mode_label,
+            [],
+            "❌ Usage: <code>/search &lt;name or id&gt; &lt;mega/legends&gt;</code>",
+        )
+
+    is_id_query = query.isascii() and query.isdigit()
+    target_id = int(query) if is_id_query else None
+
+    if not is_id_query and len(query) < 4:
+        return (
+            mode_label,
+            [],
+            "❌ Name search requires at least <b>4 letters</b>.",
+        )
+
+    if not os.path.isdir(folder):
+        return mode_label, [], f"❌ Sets folder not found for <b>{mode_label}</b>."
+
+    name_part = query.casefold()
+
+    try:
+        filenames = sorted(
+            [
+                f
+                for f in os.listdir(folder)
+                if f.lower().endswith(".json")
+                and os.path.isfile(os.path.join(folder, f))
+            ],
+            key=str.casefold,
+        )
+    except OSError as exc:
+        return mode_label, [], f"❌ Could not read sets folder: {exc}"
+
+    matches = []
+
+    for filename in filenames:
+        file_path = os.path.join(folder, filename)
+        try:
+            with open(file_path, "r", encoding="utf-8") as file:
+                players = json.load(file)
+        except (OSError, json.JSONDecodeError):
+            continue
+
+        if not isinstance(players, list):
+            continue
+
+        set_name = os.path.splitext(filename)[0]
+
+        for idx, player in enumerate(players):
+            if not isinstance(player, dict):
+                continue
+
+            pid = _search_normalize_id(player.get("id"))
+            pname = str(player.get("name", "")).strip()
+
+            if is_id_query:
+                matched = pid == target_id
+            else:
+                matched = name_part in pname.casefold()
+
+            if matched:
+                matches.append({
+                    "mode": mode_label,
+                    "mode_code": mode_code,
+                    "set_name": set_name,
+                    "index": idx,
+                    "player": player,
+                })
+
+    return mode_label, matches, None
+
+
+def search_results_keyboard(matches):
+    buttons = []
+
+    for item in matches[:15]:
+        player = item["player"]
+        pid = player.get("id", "?")
+        name = str(player.get("name", "Unknown"))
+        mode_code = item["mode_code"]
+        set_name = item["set_name"]
+        idx = item["index"]
+
+        # Dedicated specific callback with mode_code, set_name, player_id, and row index
+        callback_data = f"srchspecific:{mode_code}:{set_name}:{pid}:{idx}"
+        if len(callback_data.encode("utf-8")) > 64:
+            callback_data = f"srchspecific:{mode_code}:{pid}:{idx}"
+
+        buttons.append([
+            InlineKeyboardButton(
+                text=f"#{pid} • {name} [{set_name}]",
+                callback_data=callback_data,
+            )
+        ])
+
+    return InlineKeyboardMarkup(inline_keyboard=buttons)
+
+
+def get_specific_player_card(mode_code, raw_id, set_name=None, row_index=None):
+    """
+    Dedicated lookup for a specific player by mode_code ('M'/'L'), ID,
+    optional set_name, and optional row_index.
+    Returns: formatted_card_text or None
+    """
+    mode_label = "Mega" if mode_code == "M" else "Legends"
+    folder_name = "mega_auction_sets" if mode_code == "M" else "legends_auction_sets"
+    sets_folder = os.path.join(DATA_FOLDER, folder_name, "players_sets")
+    target_id = _search_normalize_id(raw_id)
+
+    if target_id is None:
+        return None
+
+    if set_name:
+        candidate_files = [f"{set_name}.json"]
+    else:
+        if not os.path.isdir(sets_folder):
+            return None
+        candidate_files = sorted(
+            [
+                f
+                for f in os.listdir(sets_folder)
+                if f.lower().endswith(".json")
+                and os.path.isfile(os.path.join(sets_folder, f))
+            ],
+            key=str.casefold,
+        )
+
+    for filename in candidate_files:
+        file_path = os.path.join(sets_folder, filename)
+        if not os.path.isfile(file_path):
+            continue
+
+        try:
+            with open(file_path, "r", encoding="utf-8") as file:
+                players = json.load(file)
+        except (OSError, json.JSONDecodeError):
+            continue
+
+        if not isinstance(players, list):
+            continue
+
+        actual_set = os.path.splitext(filename)[0]
+
+        # Check exact row_index first when provided
+        if isinstance(row_index, int) and 0 <= row_index < len(players):
+            candidate = players[row_index]
+            if isinstance(candidate, dict) and _search_normalize_id(candidate.get("id")) == target_id:
+                return format_search_player_card(mode_label, actual_set, candidate)
+
+        # Fallback scan by ID inside the file
+        for player in players:
+            if not isinstance(player, dict):
+                continue
+            if _search_normalize_id(player.get("id")) == target_id:
+                return format_search_player_card(mode_label, actual_set, player)
+
+    return None
+
+def resolve_search_player_image(player):
+    """
+    Fetch image URL from URLS_JSON (data/urls.json) by player name.
+    Falls back to player['image'] if present, otherwise 'None'.
+    """
+    if not isinstance(player, dict):
+        return "None"
+
+    player_name = player.get("name", "")
+    json_url = get_player_image_url(player_name)
+    if json_url:
+        return json_url
+
+    fallback_image = str(player.get("image") or "").strip()
+    return fallback_image if fallback_image else "None"
+    
+    
+def format_search_player_card(mode_label, set_name, player):
+    pid = player.get("id", "N/A")
+    name = player.get("name", "Unknown")
+    role = player.get("role", "N/A")
+    country = player.get("country", "N/A")
+    overseas = player.get("overseas", "N/A")
+    image_url_or_ref = resolve_search_player_image(player)
+
+    raw_price = player.get("base_price")
+    if isinstance(raw_price, (int, float)) and not isinstance(raw_price, bool):
+        price_text = f"₹{float(raw_price):.2f} Cr"
+    else:
+        price_text = str(raw_price) if raw_price is not None else "N/A"
+
+    return (
+        "🔎 <b>PLAYER DETAILS</b>\n\n"
+        f"🔢 ID: <code>{pid}</code>\n"
+        f"👤 Name: <b>{name}</b>\n"
+        f"🏏 Mode: <b>{mode_label}</b>\n"
+        f"📦 Set: <b>{set_name}</b>\n"
+        f"🎯 Role: <b>{role}</b>\n"
+        f"💰 Base price: <b>{price_text}</b>\n"
+        f"🌎 Nationality: <b>{country}</b>\n"
+        f"🌍 Overseas: <b>{overseas}</b>\n"
+        f"🖼 Image: {image_url_or_ref}"
+    )
