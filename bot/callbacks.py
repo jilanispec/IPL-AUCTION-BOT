@@ -1,4 +1,4 @@
-            # ====== IMPORTS ======
+# ====== IMPORTS ======
 
 import os
 import json
@@ -32,7 +32,8 @@ from auction.manager import (
     search_context_allowed,
     get_specific_player_card,
     search_context_allowed,
-    
+    mini_team_selection_keyboard,
+    select_mini_team_for_user,
 )
 
 from storage.json_manager import (
@@ -50,7 +51,7 @@ from bot.keyboards import (
 )
 
 from auction.timer import start_player_timer
-
+    
     
 #===== SET STATUS REFRESH =====
 
@@ -163,6 +164,225 @@ async def start_legends_auction(
     )
 
     await callback.answer()
+    
+# ====== GROUP START → MINI AUCTION 27 ======
+
+@router.callback_query(
+    F.data == "start_mini_auction"
+)
+async def start_mini_auction(
+    callback: CallbackQuery
+):
+    await callback.message.edit_caption(
+        caption=(
+            "⚡ <b>IPL MINI AUCTION 27</b>\n\n"
+            "Ready to start a Mini Auction 2027?\n\n"
+            "👑 Claim the host position below."
+        ),
+        reply_markup=InlineKeyboardMarkup(
+            inline_keyboard=[
+                [
+                    InlineKeyboardButton(
+                        text="👑 Claim Host",
+                        callback_data="claim_host:mini"
+                    )
+                ],
+                [
+                    InlineKeyboardButton(
+                        text="🔙 Back",
+                        callback_data="group_start"
+                    )
+                ]
+            ]
+        )
+    )
+
+    await callback.answer()
+
+
+# ====== CLAIM MINI AUCTION 27 HOST ======
+
+@router.callback_query(
+    F.data == "claim_host:mini"
+)
+async def claim_mini_host(
+    callback: CallbackQuery
+):
+    chat_id = callback.message.chat.id
+    user = callback.from_user
+
+    set_chat_context(chat_id)
+
+    auction = create_auction(
+        chat_id=chat_id,
+        host_id=user.id,
+        host_username=user.username or user.first_name,
+        auction_type="mini"
+    )
+
+    if auction == "already_exists":
+        await callback.answer(
+            "❌ An auction is already active in this group.",
+            show_alert=True
+        )
+        return
+
+    auction["auction_name"] = "Mini Auction 2027"
+    save_auction(auction)
+
+    text = (
+        "⚡ <b>IPL MINI AUCTION 27</b>\n\n"
+        "👑 <b>Host Claimed!</b>\n\n"
+        f"🆔 Auction ID : <code>{auction['auction_id']}</code>\n"
+        f"👑 Host : <b>{user.first_name}</b>\n\n"
+        "📌 Status : Waiting\n\n"
+        "All members select their team below this message."
+    )
+
+    keyboard = mini_team_selection_keyboard(chat_id)
+
+    try:
+        await callback.message.edit_caption(
+            caption=text,
+            reply_markup=keyboard
+        )
+    except Exception:
+        await callback.message.answer(
+            text=text,
+            reply_markup=keyboard
+        )
+
+    await callback.answer(
+        "👑 You are now the Mini Auction 27 host!"
+    )
+
+
+# ====== MINI AUCTION TEAM SELECTION BUTTON ======
+
+@router.callback_query(
+    F.data.startswith("minipick:")
+)
+async def mini_team_pick_callback(
+    callback: CallbackQuery
+):
+    if not callback.message or not callback.from_user:
+        await callback.answer()
+        return
+
+    chat_id = callback.message.chat.id
+    user = callback.from_user
+    team_code = callback.data.split(":", 1)[1].strip().upper()
+    manager_label = f"@{user.username}" if user.username else user.first_name
+
+    result = select_mini_team_for_user(
+        chat_id=chat_id,
+        user_id=user.id,
+        username_or_name=manager_label,
+        team_code=team_code,
+    )
+
+    if result == "no_auction":
+        await callback.answer("❌ No active auction found.", show_alert=True)
+        return
+
+    if result == "auction_ended":
+        await callback.answer("❌ This auction has already ended.", show_alert=True)
+        return
+
+    if result == "not_mini":
+        await callback.answer("❌ This is not a Mini Auction.", show_alert=True)
+        return
+
+    if result == "invalid_team":
+        await callback.answer("❌ Invalid team selection.", show_alert=True)
+        return
+
+    if result == "already_claimed":
+        await callback.answer(
+            f"❌ {team_code} is already selected.",
+            show_alert=True
+        )
+        return
+
+    if result == "already_has_team":
+        await callback.answer(
+            "❌ You have already selected a team.",
+            show_alert=True
+        )
+        return
+
+    if result == "save_error":
+        await callback.answer("❌ Could not save team selection.", show_alert=True)
+        return
+
+    updated_keyboard = mini_team_selection_keyboard(chat_id)
+
+    try:
+        await callback.message.edit_reply_markup(
+            reply_markup=updated_keyboard
+        )
+    except Exception as e:
+        print("MINI TEAM KEYBOARD UPDATE ERROR:", repr(e))
+
+    await callback.answer(
+        f"✅ Selected {result['team_code']} (Purse: ₹{result['purse']:.2f} Cr)"
+    )
+
+
+# ====== MINI AUCTION NEXT BUTTON ======
+
+@router.callback_query(
+    F.data == "minipick_next"
+)
+async def mini_team_next_callback(
+    callback: CallbackQuery
+):
+    if not callback.message or not callback.from_user:
+        await callback.answer()
+        return
+
+    chat_id = callback.message.chat.id
+    set_chat_context(chat_id)
+    auction = get_auction(chat_id)
+
+    if not auction:
+        await callback.answer("❌ No active auction found.", show_alert=True)
+        return
+
+    if callback.from_user.id != auction.get("host_id") and not is_admin(callback.from_user.id):
+        await callback.answer(
+            "❌ Only the auction host can proceed to the next step.",
+            show_alert=True
+        )
+        return
+
+    teams = auction.get("teams", [])
+    if not isinstance(teams, list) or len(teams) < 1:
+        await callback.answer(
+            "❌ At least 1 team must be selected before continuing.",
+            show_alert=True
+        )
+        return
+
+    try:
+        await callback.message.edit_reply_markup(reply_markup=None)
+    except Exception:
+        pass
+
+    selected_summary = ", ".join(
+        f"<b>{t.get('name')}</b>" for t in teams if isinstance(t, dict)
+    )
+
+    await callback.message.answer(
+        "✅ <b>Team Selection Complete!</b>\n\n"
+        f"🏏 Selected Teams ({len(teams)}): {selected_summary}\n\n"
+        "Host can now use:\n"
+        "<code>/load_set</code> (to view sets)\n"
+        "<code>/load_set SET_NAME</code> (to load a set)"
+    )
+
+    await callback.answer("✅ Proceeding to set selection.")
+
 
 # ====== CLAIM LEGENDS HOST ======
 
@@ -514,11 +734,18 @@ async def sets_home(
                         text="🦁 LEGENDS AUCTION",
                         callback_data="legends_auction"
                     )
-                 ]
+                ],
+                [
+                    InlineKeyboardButton(
+                        text="⚡ MINI AUCTION 27",
+                        callback_data="mini_auction"
+                    )
+                ]
             ]
         ),
         parse_mode="HTML"
     )
+
 # ====== MEGA AUCTION SETS ======
 
 @router.callback_query(
@@ -788,6 +1015,120 @@ async def legends_auction(
 
     await callback.answer()
 
+
+# ====== MINI AUCTION 27 SETS ======
+
+@router.callback_query(
+    F.data == "mini_auction"
+)
+async def mini_auction(
+    callback: CallbackQuery
+):
+
+    mini_folder = os.path.join(
+        DATA_FOLDER,
+        "mini_auction_sets",
+        "players_sets"
+    )
+
+    set_names = []
+    if os.path.isdir(mini_folder):
+        set_names = sorted(
+            [
+                os.path.splitext(filename)[0]
+                for filename in os.listdir(mini_folder)
+                if filename.lower().endswith(".json")
+                and os.path.isfile(os.path.join(mini_folder, filename))
+            ],
+            key=str.casefold
+        )
+
+    if not set_names:
+        await callback.answer(
+            "❌ No Mini Auction 27 sets found.",
+            show_alert=True
+        )
+        return
+
+    buttons = []
+    row = []
+
+    for set_name in set_names:
+        label = set_name.replace("_", " ").title()
+        row.append(
+            InlineKeyboardButton(
+                text=f"📦 {label}",
+                callback_data=f"mini_set:{set_name}"
+            )
+        )
+        if len(row) == 2:
+            buttons.append(row)
+            row = []
+
+    if row:
+        buttons.append(row)
+
+    buttons.append([
+        InlineKeyboardButton(
+            text="🔙 Back",
+            callback_data="sets_home"
+        )
+    ])
+
+    keyboard = InlineKeyboardMarkup(
+        inline_keyboard=buttons
+    )
+
+    text = (
+        "⚡ <b>IPL MINI AUCTION 27</b>\n\n"
+        "Browse Available Mini Auction Player Sets\n\n"
+        "Select a player set below."
+    )
+
+    await callback.message.edit_caption(
+        caption=text,
+        reply_markup=keyboard,
+        parse_mode="HTML"
+    )
+
+    await callback.answer()
+
+
+#===== MINI PLAYER SET =====
+
+@router.callback_query(
+    F.data.startswith("mini_set:")
+)
+async def mini_player_set(
+    callback: CallbackQuery
+):
+
+    #===== SLOWDOWN CHECK =====
+
+    if not set_button_allowed(
+        callback.from_user.id
+    ):
+
+        await callback.answer(
+            "⚠️ Please slow down."
+        )
+
+        return
+
+    #===== GET SET NAME =====
+
+    set_name = callback.data.split(
+        ":",
+        1
+    )[1]
+
+    await show_player_page(
+        callback,
+        set_name,
+        0,
+        "mini_auction_sets"
+    )
+    
 
 #===== AUCTION STATUS MENU =====
 
@@ -1196,6 +1537,10 @@ async def auc_status_menu(
 
         mode = "LEGENDS"
 
+    elif "MINI" in mode:
+
+        mode = "MINI 2027"
+
     else:
 
         mode = "MEGA"
@@ -1321,9 +1666,6 @@ async def auc_status_menu(
     )
 
     await callback.answer()
-    
-
-
 
 
 #===== SET STATUS =====
@@ -2011,10 +2353,17 @@ async def show_player_page(
     if auction_folder == "legends_auction_sets":
 
         auction_type = "legends"
+        back_callback = "legends_auction"
+
+    elif auction_folder == "mini_auction_sets":
+
+        auction_type = "mini"
+        back_callback = "mini_auction"
 
     else:
 
         auction_type = "mega"
+        back_callback = "mega_auction"
 
     #===== TEXT =====
 
@@ -2154,17 +2503,13 @@ async def show_player_page(
             [
                 InlineKeyboardButton(
                     text="🔙 Back to Sets",
-                    callback_data=(
-                        "legends_auction"
-                        if auction_type == "legends"
-                        else "mega_auction"
-                    )
+                    callback_data=back_callback
                 )
             ]
         ]
     )
 
-        #===== DISPLAY =====
+    #===== DISPLAY =====
 
     try:
 
@@ -2184,7 +2529,97 @@ async def show_player_page(
         )
 
         await callback.answer()
-        
+
+
+#===== PLAYER PAGE CALLBACK =====
+
+@router.callback_query(
+    F.data.startswith("players:")
+)
+async def player_page(
+    callback: CallbackQuery
+):
+
+    #===== SLOWDOWN CHECK =====
+
+    if not set_button_allowed(
+        callback.from_user.id
+    ):
+
+        await callback.answer(
+            "⚠️ Please slow down."
+        )
+
+        return
+
+    #===== READ CALLBACK =====
+
+    parts = callback.data.split(":")
+
+    if len(parts) != 4:
+
+        await callback.answer(
+            "❌ Invalid page.",
+            show_alert=True
+        )
+
+        return
+
+    #===== AUCTION TYPE =====
+
+    auction_type = parts[1]
+
+    #===== SET NAME =====
+
+    set_name = parts[2]
+
+    #===== PAGE =====
+
+    try:
+
+        page = int(parts[3])
+
+    except ValueError:
+
+        await callback.answer(
+            "❌ Invalid page.",
+            show_alert=True
+        )
+
+        return
+
+    #===== SELECT FOLDER =====
+
+    if auction_type == "legends":
+
+        auction_folder = "legends_auction_sets"
+
+    elif auction_type == "mini":
+
+        auction_folder = "mini_auction_sets"
+
+    elif auction_type == "mega":
+
+        auction_folder = "mega_auction_sets"
+
+    else:
+
+        await callback.answer(
+            "❌ Invalid auction type.",
+            show_alert=True
+        )
+
+        return
+
+    #===== SHOW REQUESTED PAGE =====
+
+    await show_player_page(
+        callback,
+        set_name,
+        page,
+        auction_folder
+    )
+
 #===== PLAYER PAGE CALLBACK =====
 
 @router.callback_query(
