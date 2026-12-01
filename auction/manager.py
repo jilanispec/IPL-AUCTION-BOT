@@ -694,53 +694,60 @@ def get_player_sets():
 
 
 
-#===== LOAD PLAYER SET =====
+# ===== LOAD PLAYER SET =====
 
 def load_player_set(set_name, chat_id):
 
-    #===== SET GROUP CONTEXT =====
+    # ===== SET GROUP CONTEXT =====
 
     set_chat_context(chat_id)
 
-    #===== GET GROUP AUCTION =====
+    # ===== GET GROUP AUCTION =====
 
     auction = get_auction(chat_id)
 
     if not auction:
         return "no_auction"
 
-    #===== DON'T LOAD DURING AUCTION =====
+    # ===== DON'T LOAD DURING AUCTION =====
 
     if auction.get("status") == "RUNNING":
         return "auction_running"
 
-    #===== DON'T LOAD CLOSED AUCTION =====
+    # ===== DON'T LOAD CLOSED AUCTION =====
 
     if auction.get("status") in ["ENDED", "CANCELLED"]:
         return "auction_ended"
 
-    #===== NORMALIZE SET NAME =====
+    # ===== NORMALIZE SET NAME =====
 
     set_name = str(set_name).strip().lower()
 
     if set_name.endswith(".json"):
         set_name = set_name[:-5]
 
-    #===== BOT DIRECTORY =====
+    # ===== BOT DIRECTORY =====
 
     BOT_DIR = os.path.dirname(
         os.path.dirname(os.path.abspath(__file__))
     )
 
-    #===== SELECT AUCTION PLAYER SETS =====
+    # ===== SELECT AUCTION PLAYER SETS =====
 
-    auction_type = auction.get("auction_type", "mega")
+    auction_type = str(auction.get("auction_type", "mega")).strip().lower()
 
     if auction_type == "legends":
         PLAYER_SETS_PATH = os.path.join(
             BOT_DIR,
             "data",
             "legends_auction_sets",
+            "players_sets"
+        )
+    elif auction_type == "mini":
+        PLAYER_SETS_PATH = os.path.join(
+            BOT_DIR,
+            "data",
+            "mini_auction_sets",
             "players_sets"
         )
     else:
@@ -751,7 +758,7 @@ def load_player_set(set_name, chat_id):
             "players_sets"
         )
 
-    #===== SET FILE =====
+    # ===== SET FILE =====
 
     file_path = os.path.join(
         PLAYER_SETS_PATH,
@@ -763,14 +770,14 @@ def load_player_set(set_name, chat_id):
     if not os.path.isfile(file_path):
         return False
 
-    #===== LOAD PLAYERS =====
+    # ===== LOAD PLAYERS =====
 
     players = load_json(file_path)
 
     if not isinstance(players, list) or not players:
         return False
 
-    #===== LOADED SET HISTORY =====
+    # ===== LOADED SET HISTORY =====
 
     loaded_sets = auction.get("loaded_sets", [])
 
@@ -783,34 +790,34 @@ def load_player_set(set_name, chat_id):
         for name in loaded_sets
     ]
 
-    #===== PREVENT DUPLICATE SET =====
+    # ===== PREVENT DUPLICATE SET =====
 
     if set_name in loaded_sets:
         return "set_already_loaded"
 
-    #===== RANDOMIZE PLAYERS =====
+    # ===== RANDOMIZE PLAYERS =====
 
     players = list(players)
     random.shuffle(players)
 
-    #===== MARK PLAYERS WITH SET NAME =====
+    # ===== MARK PLAYERS WITH SET NAME =====
 
     for player in players:
         if isinstance(player, dict):
             player["_auction_set"] = set_name
 
-    #===== SAVE LOADED SET HISTORY =====
+    # ===== SAVE LOADED SET HISTORY =====
 
     loaded_sets.append(set_name)
     auction["loaded_sets"] = loaded_sets
 
-    #===== CURRENT SET =====
+    # ===== CURRENT SET =====
 
     auction["loaded_set"] = set_name
     auction["current_set"] = set_name
     auction["current_index"] = 0
 
-    #===== SAVE CURRENT SET PLAYERS =====
+    # ===== SAVE CURRENT SET PLAYERS =====
 
     auction["current_set_players"] = [
         dict(player)
@@ -818,7 +825,7 @@ def load_player_set(set_name, chat_id):
         if isinstance(player, dict)
     ]
 
-    #===== ADD PLAYERS TO AUCTION POOL =====
+    # ===== ADD PLAYERS TO AUCTION POOL =====
 
     existing_players = auction.get("players", [])
 
@@ -828,14 +835,14 @@ def load_player_set(set_name, chat_id):
     existing_players.extend(players)
     auction["players"] = existing_players
 
-    #===== RESET CURRENT PLAYER =====
+    # ===== RESET CURRENT PLAYER =====
 
     auction["current_player"] = None
     auction["current_bid"] = 0
     auction["leading_team"] = None
     auction["leading_manager_id"] = None
 
-    #===== RESET TIMER =====
+    # ===== RESET TIMER =====
 
     auction["timer"] = 20
 
@@ -843,21 +850,20 @@ def load_player_set(set_name, chat_id):
         auction.get("timer_version", 0) + 1
     )
 
-    #===== RESET BID STATE =====
+    # ===== RESET BID STATE =====
 
     auction["skip_votes"] = []
     auction["pending_bid"] = None
 
-    #===== WAITING =====
+    # ===== WAITING =====
 
     auction["status"] = "WAITING"
 
-    #===== SAVE AUCTION =====
+    # ===== SAVE AUCTION =====
 
     save_auction(auction)
 
     return len(players)
-
 
 # ====== START AUCTION ======
 
@@ -2622,3 +2628,300 @@ def format_search_player_card(mode_label, set_name, player):
         f"🌍 Overseas: <b>{overseas}</b>\n"
         f"🖼 Image: {image_url_or_ref}"
     )
+    
+    
+#===================================
+#=========MINI AUCTION 27=========
+#===================================
+
+
+# =====================================================
+# MINI AUCTION 2027 (10 TEAMS & BUTTON SELECTION)
+# =====================================================
+
+# =====================================================
+# MINI AUCTION 2027 (10 TEAMS & BUTTON SELECTION)
+# =====================================================
+
+_BOT_ROOT_DIR = os.path.dirname(
+    os.path.dirname(os.path.abspath(__file__))
+)
+
+MINI_TEAMS_FILE = os.path.join(
+    DATA_FOLDER,
+    "mini_auction_details.json",
+)
+
+MINI_TEAMS_FOLDER = os.path.join(
+    DATA_FOLDER,
+    "mini_auction_details",
+)
+
+MINI_PLAYER_SETS_FOLDER = os.path.join(
+    DATA_FOLDER,
+    "mini_auction_sets",
+    "players_sets",
+)
+
+
+def _resolve_mini_candidates():
+    """
+    Return candidate paths for mini_auction_details.json and mini_auction_details/
+    checking both DATA_FOLDER and _BOT_ROOT_DIR/data.
+    """
+    fallback_data_dir = os.path.join(_BOT_ROOT_DIR, "data")
+    files = [MINI_TEAMS_FILE]
+    folders = [MINI_TEAMS_FOLDER]
+
+    alt_file = os.path.join(fallback_data_dir, "mini_auction_details.json")
+    alt_folder = os.path.join(fallback_data_dir, "mini_auction_details")
+
+    if os.path.abspath(alt_file) != os.path.abspath(MINI_TEAMS_FILE):
+        files.append(alt_file)
+    if os.path.abspath(alt_folder) != os.path.abspath(MINI_TEAMS_FOLDER):
+        folders.append(alt_folder)
+
+    return files, folders
+
+
+def _normalize_mini_team_entry(entry, fallback_code=""):
+    if not isinstance(entry, dict):
+        return None
+
+    team_code = str(
+        entry.get("team_code")
+        or entry.get("code")
+        or entry.get("name")
+        or fallback_code
+    ).strip().upper()
+    if not team_code:
+        return None
+
+    full_name = str(entry.get("name") or team_code).strip()
+
+    try:
+        purse = float(entry.get("purse", 0))
+    except (TypeError, ValueError):
+        purse = 0.0
+
+    raw_players = entry.get("players", [])
+    players = []
+    if isinstance(raw_players, list):
+        for p in raw_players:
+            if not isinstance(p, dict):
+                continue
+            try:
+                sold_val = float(p.get("sold_price", p.get("price", 0)))
+            except (TypeError, ValueError):
+                sold_val = 0.0
+            try:
+                base_val = float(p.get("base_price", 0))
+            except (TypeError, ValueError):
+                base_val = 0.0
+
+            players.append({
+                "id": p.get("id"),
+                "name": str(p.get("name", "Unknown")),
+                "role": str(p.get("role", "N/A")),
+                "country": str(p.get("country", "Unknown")),
+                "overseas": bool(p.get("overseas", False)),
+                "base_price": base_val,
+                "sold_price": sold_val,
+                "price": sold_val,
+            })
+
+    return {
+        "team_code": team_code,
+        "name": team_code,
+        "full_name": full_name,
+        "purse": purse,
+        "manager_username": None,
+        "manager_id": None,
+        "players": players,
+    }
+
+
+def _extract_teams_from_json_payload(raw_data):
+    teams = []
+    if isinstance(raw_data, list):
+        for idx, item in enumerate(raw_data, start=1):
+            normalized = _normalize_mini_team_entry(item, fallback_code=f"TEAM{idx}")
+            if normalized:
+                teams.append(normalized)
+    elif isinstance(raw_data, dict):
+        if isinstance(raw_data.get("teams"), list):
+            for idx, item in enumerate(raw_data["teams"], start=1):
+                normalized = _normalize_mini_team_entry(item, fallback_code=f"TEAM{idx}")
+                if normalized:
+                    teams.append(normalized)
+        else:
+            for key in sorted(raw_data.keys(), key=str.casefold):
+                normalized = _normalize_mini_team_entry(raw_data[key], fallback_code=str(key))
+                if normalized:
+                    teams.append(normalized)
+    return teams
+
+
+def load_mini_preset_teams():
+    """
+    Load Mini Auction 2027 teams from mini_auction_details.json
+    (list of team dicts, {"teams": [...]}, or {code: team_dict}),
+    with fallback to mini_auction_details/*.json.
+    """
+    candidate_files, candidate_folders = _resolve_mini_candidates()
+
+    for file_path in candidate_files:
+        if os.path.isfile(file_path):
+            raw_data = load_json(file_path)
+            preset_teams = _extract_teams_from_json_payload(raw_data)
+            if preset_teams:
+                return preset_teams
+
+    for folder_path in candidate_folders:
+        if not os.path.isdir(folder_path):
+            continue
+
+        preset_teams = []
+        try:
+            filenames = sorted(
+                [
+                    f
+                    for f in os.listdir(folder_path)
+                    if f.lower().endswith(".json")
+                    and os.path.isfile(os.path.join(folder_path, f))
+                ],
+                key=str.casefold,
+            )
+        except OSError as exc:
+            print("MINI TEAMS FOLDER ERROR:", repr(exc))
+            continue
+
+        for filename in filenames:
+            file_path = os.path.join(folder_path, filename)
+            data = load_json(file_path)
+            fallback_code = os.path.splitext(filename)[0].upper()
+            normalized = _normalize_mini_team_entry(data, fallback_code=fallback_code)
+            if normalized:
+                preset_teams.append(normalized)
+
+        if preset_teams:
+            return preset_teams
+
+    return []
+
+
+def mini_team_selection_keyboard(chat_id):
+    """
+    Build 2-column buttons for all Mini Auction teams + [NEXT ->] button.
+    Selected teams show '<CODE> ✅'; unselected teams show '<CODE>'.
+    """
+    set_chat_context(chat_id)
+    auction = get_auction(chat_id)
+    registered_teams = auction.get("teams", []) if isinstance(auction, dict) else []
+
+    claimed_codes = set()
+    for t in registered_teams:
+        if isinstance(t, dict):
+            code = str(t.get("team_code") or t.get("name") or "").strip().upper()
+            if code:
+                claimed_codes.add(code)
+
+    preset_teams = load_mini_preset_teams()
+    rows = []
+    current_row = []
+
+    for team in preset_teams:
+        code = team["team_code"]
+        is_claimed = code in claimed_codes
+        label = f"{code} ✅" if is_claimed else code
+
+        current_row.append(
+            InlineKeyboardButton(
+                text=label,
+                callback_data=f"minipick:{code}",
+            )
+        )
+
+        if len(current_row) == 2:
+            rows.append(current_row)
+            current_row = []
+
+    if current_row:
+        rows.append(current_row)
+
+    rows.append([
+        InlineKeyboardButton(
+            text="NEXT →",
+            callback_data="minipick_next",
+        )
+    ])
+
+    return InlineKeyboardMarkup(inline_keyboard=rows)
+
+
+def select_mini_team_for_user(chat_id, user_id, username_or_name, team_code):
+    """
+    Assign `team_code` (with its preset purse and squad) to `user_id` in the live auction.
+    Returns:
+      - {"team_code": ..., "purse": ..., "squad_count": ...} on success
+      - "no_auction" | "auction_ended" | "not_mini" | "invalid_team"
+      - "already_claimed" | "already_has_team"
+    """
+    set_chat_context(chat_id)
+    auction = get_auction(chat_id)
+    if not auction:
+        return "no_auction"
+
+    if auction.get("status") in ("ENDED", "CANCELLED"):
+        return "auction_ended"
+
+    if auction.get("auction_type") != "mini":
+        return "not_mini"
+
+    target_code = str(team_code or "").strip().upper()
+    preset_map = {
+        t["team_code"].upper(): t
+        for t in load_mini_preset_teams()
+    }
+    preset = preset_map.get(target_code)
+    if not preset:
+        return "invalid_team"
+
+    teams = auction.get("teams", [])
+    if not isinstance(teams, list):
+        teams = []
+
+    for existing in teams:
+        if not isinstance(existing, dict):
+            continue
+        existing_code = str(existing.get("team_code") or existing.get("name") or "").strip().upper()
+        if existing_code == target_code:
+            return "already_claimed"
+        if existing.get("manager_id") is not None:
+            try:
+                if int(existing.get("manager_id")) == int(user_id):
+                    return "already_has_team"
+            except (TypeError, ValueError):
+                pass
+
+    new_team = {
+        "team_code": preset["team_code"],
+        "name": preset["name"],
+        "full_name": preset["full_name"],
+        "purse": float(preset["purse"]),
+        "manager_username": username_or_name,
+        "manager_id": int(user_id),
+        "players": [dict(p) for p in preset.get("players", [])],
+    }
+
+    teams.append(new_team)
+    auction["teams"] = teams
+
+    if not save_auction(auction):
+        return "save_error"
+
+    return {
+        "team_code": new_team["team_code"],
+        "purse": new_team["purse"],
+        "squad_count": len(new_team["players"]),
+    }
