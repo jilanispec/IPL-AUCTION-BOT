@@ -260,6 +260,11 @@ async def auto_message_loop(bot):
 
         await asyncio.sleep(13 * 60)
 
+        
+from html import escape
+from aiogram.filters import Command
+from aiogram.types import Message
+
 #===== ID FINDING ======
 
 @router.message(Command("id"))
@@ -275,8 +280,8 @@ async def id_command(message: Message):
     await message.reply(
         f"🆔 This Chat ID :- <code>{message.chat.id}</code>"
     )
-            
-
+    
+    
 #===== START =====
 
 @router.message(
@@ -557,6 +562,15 @@ async def add_team_command(message: Message):
     if message.from_user.id != auction.get("host_id"):
         await message.reply("❌ Only the current auction host can add teams.")
         return
+        
+        
+
+        if auction.get("auction_type") == "mini":
+            await message.reply(
+                "❌ Manual <code>/add_team</code> is disabled in <b>Mini Auction 27</b>.\n"
+                "Members must select their team using the 10 team buttons."
+            )
+            return
 
     #===== COMMAND ARGUMENTS =====
     args = message.text.split()
@@ -893,7 +907,7 @@ async def load_set_command(message: Message):
 
     #===== AUCTION TYPE =====
 
-    auction_type = auction.get("auction_type", "mega")
+    auction_type = str(auction.get("auction_type", "mega")).strip().lower()
 
     #===== PLAYER SET FOLDER =====
 
@@ -904,6 +918,13 @@ async def load_set_command(message: Message):
             "players_sets"
         )
         mode_name = "👑 LEGENDS AUCTION"
+    elif auction_type == "mini":
+        player_sets_folder = os.path.join(
+            DATA_FOLDER,
+            "mini_auction_sets",
+            "players_sets"
+        )
+        mode_name = "⚡ MINI AUCTION 27"
     else:
         player_sets_folder = os.path.join(
             DATA_FOLDER,
@@ -1036,7 +1057,7 @@ async def load_set_command(message: Message):
         f"📦 Set: <b>{set_name.replace('_', ' ').title()}</b>\n"
         f"👥 Players: <b>{result}</b>\n\n"
         "🎲 Player order has been randomized.\n\n"
-        "Use /start_auction to begin."
+        "Use 1/start_auction to begin."
     )
 
 
@@ -1201,6 +1222,7 @@ async def send_auction_player(
         country=country,
         base_price=base_price
     )
+
     #===== VERIFY IMAGE =====
 
     if image_path:
@@ -1218,14 +1240,20 @@ async def send_auction_player(
 
     #===== AUCTION MODE =====
 
-    auction_type = auction.get(
-        "auction_type",
-        "mega"
-    )
+    auction_type = str(
+        auction.get(
+            "auction_type",
+            "mega"
+        )
+    ).strip().lower()
 
     if auction_type == "legends":
 
         auction_title = "👑 IPL LEGENDS AUCTION"
+
+    elif auction_type == "mini":
+
+        auction_title = "⚡ IPL MINI AUCTION 27"
 
     else:
 
@@ -1563,11 +1591,33 @@ async def update_auction_message(
         leading_team = "No Bids Yet"
 
 
+    #===== AUCTION MODE =====
+
+    auction_type = str(
+        auction.get(
+            "auction_type",
+            "mega"
+        )
+    ).strip().lower()
+
+    if auction_type == "legends":
+
+        auction_title = "👑 <b>IPL LEGENDS AUCTION</b>"
+
+    elif auction_type == "mini":
+
+        auction_title = "⚡ <b>IPL MINI AUCTION 27</b>"
+
+    else:
+
+        auction_title = "🏏 <b>IPL MEGA AUCTION</b>"
+
+
     #===== CAPTION =====
 
     caption = (
 
-        "🏏 <b>IPL MEGA AUCTION</b>\n"
+        f"{auction_title}\n"
 
         "━━━━━━━━━━━━━━━━━━━━\n\n"
 
@@ -1627,6 +1677,7 @@ async def update_auction_message(
                 "AUCTION MESSAGE UPDATE ERROR:",
                 e
             )
+
 
 #===== BID =====
 
@@ -1704,6 +1755,16 @@ async def bid_command(
         )
 
         return
+    #===== NOT MANAGER =====
+
+    if result == "not_manager":
+
+        await message.reply(
+            "❌ Only registered team managers can bid."
+        )
+
+        return
+        
 
 
     #===== COMMAND ARGUMENTS =====
@@ -1787,16 +1848,7 @@ async def bid_command(
         return
 
 
-    #===== NOT MANAGER =====
-
-    if result == "not_manager":
-
-        await message.reply(
-            "❌ Only registered team managers can bid."
-        )
-
-        return
-
+    
 
     #===== INVALID BID =====
 
@@ -3966,9 +4018,9 @@ async def botstats_command(
 
     mega_sets = 0
     legends_sets = 0
+    mini_sets = 0
 
-
-    #===== LEGENDS AUCTION SETS =====
+    #===== MEGA AUCTION SETS =====
 
     try:
 
@@ -3996,9 +4048,8 @@ async def botstats_command(
 
         print(
             "MEGA SET COUNT ERROR:",
-        e
+            e
         )
-        
 
     #===== LEGENDS AUCTION SETS =====
 
@@ -4028,7 +4079,38 @@ async def botstats_command(
 
         print(
             "LEGENDS SET COUNT ERROR:",
-        e
+            e
+        )
+
+    #===== MINI AUCTION 27 SETS =====
+
+    try:
+
+        mini_sets_folder = os.path.join(
+            DATA_FOLDER,
+            "mini_auction_sets",
+            "players_sets"
+        )
+
+        mini_files = [
+            filename
+            for filename in os.listdir(
+                mini_sets_folder
+            )
+            if filename.lower().endswith(
+                ".json"
+            )
+        ]
+
+        mini_sets = len(
+            mini_files
+        )
+
+    except Exception as e:
+
+        print(
+            "MINI SET COUNT ERROR:",
+            e
         )
 
     #===== STATS MESSAGE =====
@@ -4056,10 +4138,14 @@ async def botstats_command(
         f"        - Legends Auction Sets : "
         f"<b>{legends_sets}</b>\n"
 
+        f"        - Mini Auction 27 Sets : "
+        f"<b>{mini_sets}</b>\n"
+
         "━━━━━━━━━━━━━━━━━━━━\n"
 
         "🤖 Bot is running normally."
     )
+
     
                                                                                   
 
@@ -4108,6 +4194,8 @@ async def auc_status(
 
     if "LEGEND" in mode:
         mode = "LEGENDS"
+    elif "MINI" in mode:
+        mode = "MINI 2027"
     else:
         mode = "MEGA"
 
