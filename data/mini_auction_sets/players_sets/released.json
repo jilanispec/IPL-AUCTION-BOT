@@ -1,0 +1,1564 @@
+[
+  {
+    "team_code": "CSK",
+    "name": "Chennai Super Kings",
+    "purse": 28.05,
+    "manager_username": null,
+    "manager_id": null,
+    "players": [
+      {
+        "name": "Akeal Hosein",
+        "role": "Bowler",
+        "country": "West Indies",
+        "overseas": true,
+        "base_price": 1.50,
+        "sold_price": 2.00
+      },
+      {
+        "name": "Anshul Kamboj",
+        "role": "All-rounder",
+        "country": "India",
+        "overseas": false,
+        "base_price": 0.30,
+        "sold_price": 3.40
+      },
+      {
+        "name": "Ayush Mhatre",
+        "role": "Batter",
+        "country": "India",
+        "overseas": false,
+        "base_price": 0.30,
+        "sold_price": 4.20
+      },
+      {
+        "name": "Dewald Brevis",
+        "role": "Batter",
+        "country": "South Africa",
+        "overseas": true,
+        "base_price": 0.75,
+        "sold_price": 2.20
+      },
+      {
+        "name": "Gurjapneet Singh",
+        "role": "Bowler",
+        "country": "India",
+        "overseas": false,
+        "base_price": 0.30,
+        "sold_price": 2.20
+      },
+      {
+        "name": "Jack Edwards",
+        "role": "All-rounder",
+        "country": "Australia",
+        "overseas": true,
+        "base_price": null,
+        "sold_price": 3.00
+      },
+      {
+        "name": "Jamie Overton",
+        "role": "All-rounder",
+        "country": "England",
+        "overseas": true,
+        "base_price": 1.50,
+        "sold_price": 1.50
+      },
+      {
+        "name": "Kartik Sharma",
+        "role": "Wicketkeeper",
+        "country": "India",
+        "overseas": false,
+        "base_price": 0.30,
+        "sold_price": 0.30
+      },
+      {
+        "name": "Liam Livingstone",
+        "role": "All-rounder",
+        "country": "England",
+        "overseas": true,
+        "base_price": null,
+        "sold_price": 6.00
+      },
+      {
+        "name": "Mukesh Choudhary",
+        "role": "Bowler",
+        "country": "India",
+        "overseas": false,
+        "base_price": 0.30,
+        "sold_price": 0.30
+      },
+      {
+        "name": "Noor Ahmad",
+        "role": "Bowler",
+        "country": "Afghanistan",
+        "overseas": true,
+        "base_price": 2.00,
+        "sold_price": 10.00
+      },
+      {
+        "name": "Rahul Chahar",
+        "role": "Bowler",
+        "country": "India",
+        "overseas": false,
+        "base_price": 2.00,
+        "sold_price": 3.20
+      },
+      {
+        "name": "Ramakrishna Ghosh",
+        "role": "All-rounder",
+        "country": "India",
+        "overseas": false,
+        "base_price": 0.30,
+        "sold_price": 0.30
+      },
+      {
+        "name": "Ruturaj Gaikwad",
+        "role": "Batter",
+        "country": "India",
+        "overseas": false,
+        "base_price": null,
+        "sold_price": 18.00
+      },
+      {
+        "name": "Sanju Samson",
+        "role": "Wicketkeeper",
+        "country": "India",
+        "overseas": false,
+        "base_price": 2.00,
+        "sold_price": 18.00
+      },
+      {
+        "name": "Sarfaraz Khan",
+        "role": "Batter",
+        "country": "India",
+        "overseas": false,
+        "base_price": 0.75,
+        "sold_price": 1.20
+      },
+      {
+        "name": "Shivam Dube",
+        "role": "All-rounder",
+        "country": "India",
+        "overseas": false,
+        "base_price": null,
+        "sold_price": 12.00
+      },
+      {
+        "name": "Shreyas Gopal",
+        "role": "Bowler",
+        "country": "India",
+        "overseas": false,
+        "base_price": 0.30,
+        "sold_price": 0.30
+      },
+      {
+        "name": "Urvil Patel",
+        "role": "Wicketkeeper",
+        "country": "India",
+        "overseas": false,
+        "base_price": 0.30,
+        "sold_price": 0.75
+      }
+    ]
+  },
+  {
+    "team_code": "DC",
+    "name": "Delhi Capitals",
+    "purse": 39.50,
+    "manager_username": null,
+    "manager_id": null,
+    "players": [
+      {
+        "name": "Ashutosh Sharma",
+        "role": "Batter",
+        "country": "India",
+        "overseas": false,
+        "base_price": 0.30,
+        "sold_price": 3.80
+      },
+      {
+        "name": "Auqib Dar",
+        "role": "Bowler",
+        "country": "India",
+        "overseas": false,
+        "base_price": 0.30,
+        "sold_price": 0.30
+      },
+      {
+        "name": "Axar Patel",
+        "role": "All-rounder",
+        "country": "India",
+        "overseas": false,
+        "base_price": null,
+        "sold_price": 16.50
+      },
+      {
+        "name": "David Miller",
+        "role": "Batter",
+        "country": "South Africa",
+        "overseas": true,
+        "base_price": 2.00,
+        "sold_price": 7.50
+      },
+      {
+        "name": "KL Rahul",
+        "role": "Wicketkeeper",
+        "country": "India",
+        "overseas": false,
+        "base_price": 2.00,
+        "sold_price": 14.00
+      },
+      {
+        "name": "Kyle Jamieson",
+        "role": "Bowler",
+        "country": "New Zealand",
+        "overseas": true,
+        "base_price": 2.00,
+        "sold_price": 2.40
+      },
+      {
+        "name": "Lungisani Ngidi",
+        "role": "Bowler",
+        "country": "South Africa",
+        "overseas": true,
+        "base_price": 1.00,
+        "sold_price": 1.00
+      },
+      {
+        "name": "Madhav Tiwari",
+        "role": "All-rounder",
+        "country": "India",
+        "overseas": false,
+        "base_price": 0.30,
+        "sold_price": 0.40
+      },
+      {
+        "name": "Mukesh Kumar",
+        "role": "Bowler",
+        "country": "India",
+        "overseas": false,
+        "base_price": 2.00,
+        "sold_price": 8.00
+      },
+      {
+        "name": "Prithvi Shaw",
+        "role": "Batter",
+        "country": "India",
+        "overseas": false,
+        "base_price": 0.75,
+        "sold_price": 0.75
+      },
+      {
+        "name": "Rishabh Pant",
+        "role": "Wicketkeeper",
+        "country": "India",
+        "overseas": false,
+        "base_price": null,
+        "sold_price": 15.00
+      },
+      {
+        "name": "Sameer Rizvi",
+        "role": "Batter",
+        "country": "India",
+        "overseas": false,
+        "base_price": 0.30,
+        "sold_price": 0.95
+      },
+      {
+        "name": "Tripurana Vijay",
+        "role": "All-rounder",
+        "country": "India",
+        "overseas": false,
+        "base_price": 0.30,
+        "sold_price": 0.30
+      },
+      {
+        "name": "Tristan Stubbs",
+        "role": "Batter",
+        "country": "South Africa",
+        "overseas": true,
+        "base_price": null,
+        "sold_price": 10.00
+      },
+      {
+        "name": "Vipraj Nigam",
+        "role": "All-rounder",
+        "country": "India",
+        "overseas": false,
+        "base_price": 0.30,
+        "sold_price": 0.30
+      },
+      {
+        "name": "Zeeshan Ansari",
+        "role": "Bowler",
+        "country": "India",
+        "overseas": false,
+        "base_price": null,
+        "sold_price": 0.40
+      }
+    ]
+  },
+  {
+    "team_code": "GT",
+    "name": "Gujarat Titans",
+    "purse": 8.75,
+    "manager_username": null,
+    "manager_id": null,
+    "players": [
+      {
+        "name": "Anuj Rawat",
+        "role": "Wicketkeeper",
+        "country": "India",
+        "overseas": false,
+        "base_price": 1.00,
+        "sold_price": 1.00
+      },
+      {
+        "name": "Ashok Sharma",
+        "role": "Bowler",
+        "country": "India",
+        "overseas": false,
+        "base_price": 0.30,
+        "sold_price": 0.30
+      },
+      {
+        "name": "Glenn Phillips",
+        "role": "All-rounder",
+        "country": "New Zealand",
+        "overseas": true,
+        "base_price": 2.00,
+        "sold_price": 2.00
+      },
+      {
+        "name": "Gurnoor Singh Brar",
+        "role": "Bowler",
+        "country": "India",
+        "overseas": false,
+        "base_price": 0.30,
+        "sold_price": 0.30
+      },
+      {
+        "name": "Harshal Patel",
+        "role": "Bowler",
+        "country": "India",
+        "overseas": false,
+        "base_price": null,
+        "sold_price": 4.00
+      },
+      {
+        "name": "Jason Holder",
+        "role": "All-rounder",
+        "country": "West Indies",
+        "overseas": true,
+        "base_price": 2.00,
+        "sold_price": 2.00
+      },
+      {
+        "name": "Jayant Yadav",
+        "role": "All-rounder",
+        "country": "India",
+        "overseas": false,
+        "base_price": 0.50,
+        "sold_price": 0.50
+      },
+      {
+        "name": "Jos Buttler",
+        "role": "Wicketkeeper",
+        "country": "England",
+        "overseas": true,
+        "base_price": 2.00,
+        "sold_price": 15.75
+      },
+      {
+        "name": "Kagiso Rabada",
+        "role": "Bowler",
+        "country": "South Africa",
+        "overseas": true,
+        "base_price": 2.00,
+        "sold_price": 10.75
+      },
+      {
+        "name": "Kumar Kushagra",
+        "role": "Wicketkeeper",
+        "country": "India",
+        "overseas": false,
+        "base_price": 1.00,
+        "sold_price": 1.00
+      },
+      {
+        "name": "Manav Suthar",
+        "role": "Bowler",
+        "country": "India",
+        "overseas": false,
+        "base_price": 0.30,
+        "sold_price": 0.30
+      },
+      {
+        "name": "Mohammad Siraj",
+        "role": "Bowler",
+        "country": "India",
+        "overseas": false,
+        "base_price": 2.00,
+        "sold_price": 12.25
+      },
+      {
+        "name": "Mohd. Arshad Khan",
+        "role": "All-rounder",
+        "country": "India",
+        "overseas": false,
+        "base_price": 0.30,
+        "sold_price": 0.30
+      },
+      {
+        "name": "Nishant Sindhu",
+        "role": "All-rounder",
+        "country": "India",
+        "overseas": false,
+        "base_price": 0.30,
+        "sold_price": 0.30
+      },
+      {
+        "name": "Prasidh Krishna",
+        "role": "Bowler",
+        "country": "India",
+        "overseas": false,
+        "base_price": 2.00,
+        "sold_price": 9.50
+      },
+      {
+        "name": "R. Sai Kishore",
+        "role": "Bowler",
+        "country": "India",
+        "overseas": false,
+        "base_price": 1.00,
+        "sold_price": 1.00
+      },
+      {
+        "name": "Rahul Tewatia",
+        "role": "All-rounder",
+        "country": "India",
+        "overseas": false,
+        "base_price": null,
+        "sold_price": 4.00
+      },
+      {
+        "name": "Rashid Khan",
+        "role": "Bowler",
+        "country": "Afghanistan",
+        "overseas": true,
+        "base_price": null,
+        "sold_price": 18.00
+      },
+      {
+        "name": "Sai Sudharsan",
+        "role": "Batter",
+        "country": "India",
+        "overseas": false,
+        "base_price": null,
+        "sold_price": 8.50
+      },
+      {
+        "name": "Shubman Gill",
+        "role": "Batter",
+        "country": "India",
+        "overseas": false,
+        "base_price": null,
+        "sold_price": 16.50
+      },
+      {
+        "name": "Tom Banton",
+        "role": "Wicketkeeper",
+        "country": "England",
+        "overseas": true,
+        "base_price": 1.00,
+        "sold_price": 1.00
+      },
+      {
+        "name": "Washington Sundar",
+        "role": "All-rounder",
+        "country": "India",
+        "overseas": false,
+        "base_price": 2.00,
+        "sold_price": 18.00
+      }
+    ]
+  },
+  {
+    "team_code": "KKR",
+    "name": "Kolkata Knight Riders",
+    "purse": 41.65,
+    "manager_username": null,
+    "manager_id": null,
+    "players": [
+      {
+        "name": "Angkrish Raghuvanshi",
+        "role": "Batter",
+        "country": "India",
+        "overseas": false,
+        "base_price": 0.30,
+        "sold_price": 0.30
+      },
+      {
+        "name": "Anukul Roy",
+        "role": "All-rounder",
+        "country": "India",
+        "overseas": false,
+        "base_price": 0.50,
+        "sold_price": 0.50
+      },
+      {
+        "name": "Cameron Green",
+        "role": "All-rounder",
+        "country": "Australia",
+        "overseas": true,
+        "base_price": 2.00,
+        "sold_price": 11.00
+      },
+      {
+        "name": "Finn Allen",
+        "role": "Batter",
+        "country": "New Zealand",
+        "overseas": true,
+        "base_price": 2.00,
+        "sold_price": 2.00
+      },
+      {
+        "name": "Harshit Rana",
+        "role": "Bowler",
+        "country": "India",
+        "overseas": false,
+        "base_price": null,
+        "sold_price": 4.00
+      },
+      {
+        "name": "Kartik Tyagi",
+        "role": "Bowler",
+        "country": "India",
+        "overseas": false,
+        "base_price": 0.40,
+        "sold_price": 0.40
+      },
+      {
+        "name": "Manish Pandey",
+        "role": "Batter",
+        "country": "India",
+        "overseas": false,
+        "base_price": 0.75,
+        "sold_price": 0.75
+      },
+      {
+        "name": "Prashant Solanki",
+        "role": "Bowler",
+        "country": "India",
+        "overseas": false,
+        "base_price": 0.30,
+        "sold_price": 0.30
+      },
+      {
+        "name": "Ramandeep Singh",
+        "role": "All-rounder",
+        "country": "India",
+        "overseas": false,
+        "base_price": null,
+        "sold_price": 4.00
+      },
+      {
+        "name": "Rinku Singh",
+        "role": "Batter",
+        "country": "India",
+        "overseas": false,
+        "base_price": null,
+        "sold_price": 13.00
+      },
+      {
+        "name": "Rovman Powell",
+        "role": "Batter",
+        "country": "West Indies",
+        "overseas": true,
+        "base_price": 1.50,
+        "sold_price": 2.00
+      },
+      {
+        "name": "Sarthak Ranjan",
+        "role": "Batter",
+        "country": "India",
+        "overseas": false,
+        "base_price": 0.30,
+        "sold_price": 0.30
+      },
+      {
+        "name": "Saurabh Dubey",
+        "role": "Bowler",
+        "country": "India",
+        "overseas": false,
+        "base_price": 0.30,
+        "sold_price": 0.30
+      },
+      {
+        "name": "Sunil Narine",
+        "role": "All-rounder",
+        "country": "West Indies",
+        "overseas": true,
+        "base_price": null,
+        "sold_price": 12.00
+      },
+      {
+        "name": "Tim Seifert",
+        "role": "Wicketkeeper",
+        "country": "New Zealand",
+        "overseas": true,
+        "base_price": 1.50,
+        "sold_price": 1.50
+      },
+      {
+        "name": "Vaibhav Arora",
+        "role": "Bowler",
+        "country": "India",
+        "overseas": false,
+        "base_price": 0.50,
+        "sold_price": 1.80
+      },
+      {
+        "name": "Varun Chakaravarthy",
+        "role": "Bowler",
+        "country": "India",
+        "overseas": false,
+        "base_price": null,
+        "sold_price": 12.00
+      }
+    ]
+  },
+  {
+    "team_code": "LSG",
+    "name": "Lucknow Super Giants",
+    "purse": 47.45,
+    "manager_username": null,
+    "manager_id": null,
+    "players": [
+      {
+        "name": "Abdul Samad",
+        "role": "Batter",
+        "country": "India",
+        "overseas": false,
+        "base_price": 0.50,
+        "sold_price": 4.20
+      },
+      {
+        "name": "Aiden Markram",
+        "role": "Batter",
+        "country": "South Africa",
+        "overseas": true,
+        "base_price": 2.00,
+        "sold_price": 2.00
+      },
+      {
+        "name": "Akash Singh",
+        "role": "Bowler",
+        "country": "India",
+        "overseas": false,
+        "base_price": 0.30,
+        "sold_price": 0.30
+      },
+      {
+        "name": "Akshat Raghuwanshi",
+        "role": "Batter",
+        "country": "India",
+        "overseas": false,
+        "base_price": 0.30,
+        "sold_price": 0.30
+      },
+      {
+        "name": "Arjun Tendulkar",
+        "role": "All-rounder",
+        "country": "India",
+        "overseas": false,
+        "base_price": 0.30,
+        "sold_price": 0.30
+      },
+      {
+        "name": "Arshin Kulkarni",
+        "role": "All-rounder",
+        "country": "India",
+        "overseas": false,
+        "base_price": 0.30,
+        "sold_price": 0.30
+      },
+      {
+        "name": "Ayush Badoni",
+        "role": "Batter",
+        "country": "India",
+        "overseas": false,
+        "base_price": null,
+        "sold_price": 4.00
+      },
+      {
+        "name": "Digvesh Rathi",
+        "role": "Bowler",
+        "country": "India",
+        "overseas": false,
+        "base_price": 0.30,
+        "sold_price": 0.30
+      },
+      {
+        "name": "Josh Inglis",
+        "role": "Wicketkeeper",
+        "country": "Australia",
+        "overseas": true,
+        "base_price": 2.00,
+        "sold_price": 2.60
+      },
+      {
+        "name": "Kuldeep Yadav",
+        "role": "Bowler",
+        "country": "India",
+        "overseas": false,
+        "base_price": null,
+        "sold_price": 13.25
+      },
+      {
+        "name": "Mayank Yadav",
+        "role": "Bowler",
+        "country": "India",
+        "overseas": false,
+        "base_price": null,
+        "sold_price": 11.00
+      },
+      {
+        "name": "Mitchell Marsh",
+        "role": "All-rounder",
+        "country": "Australia",
+        "overseas": true,
+        "base_price": 2.00,
+        "sold_price": 8.00
+      },
+      {
+        "name": "Mohsin Khan",
+        "role": "Bowler",
+        "country": "India",
+        "overseas": false,
+        "base_price": null,
+        "sold_price": 4.00
+      },
+      {
+        "name": "Mukul Choudhary",
+        "role": "Wicketkeeper",
+        "country": "India",
+        "overseas": false,
+        "base_price": 0.30,
+        "sold_price": 0.30
+      },
+      {
+        "name": "Nicholas Pooran",
+        "role": "Wicketkeeper",
+        "country": "West Indies",
+        "overseas": true,
+        "base_price": null,
+        "sold_price": 21.00
+      },
+      {
+        "name": "Prince Yadav",
+        "role": "Bowler",
+        "country": "India",
+        "overseas": false,
+        "base_price": 0.30,
+        "sold_price": 0.30
+      },
+      {
+        "name": "Sam Curran",
+        "role": "All-rounder",
+        "country": "England",
+        "overseas": true,
+        "base_price": null,
+        "sold_price": 2.40
+      },
+      {
+        "name": "Shahbaz Ahmed",
+        "role": "All-rounder",
+        "country": "India",
+        "overseas": false,
+        "base_price": 1.00,
+        "sold_price": 2.40
+      }
+    ]
+  },
+  {
+    "team_code": "MI",
+    "name": "Mumbai Indians",
+    "purse": 32.60,
+    "manager_username": null,
+    "manager_id": null,
+    "players": [
+      {
+        "name": "Arshdeep Singh",
+        "role": "Bowler",
+        "country": "India",
+        "overseas": false,
+        "base_price": null,
+        "sold_price": 18.00
+      },
+      {
+        "name": "Ashwani Kumar",
+        "role": "Bowler",
+        "country": "India",
+        "overseas": false,
+        "base_price": 0.30,
+        "sold_price": 0.30
+      },
+      {
+        "name": "Corbin Bosch",
+        "role": "All-rounder",
+        "country": "South Africa",
+        "overseas": true,
+        "base_price": 0.75,
+        "sold_price": 0.75
+      },
+      {
+        "name": "Jasprit Bumrah",
+        "role": "Bowler",
+        "country": "India",
+        "overseas": false,
+        "base_price": null,
+        "sold_price": 18.00
+      },
+      {
+        "name": "Mitchell Santner",
+        "role": "All-rounder",
+        "country": "New Zealand",
+        "overseas": true,
+        "base_price": 2.00,
+        "sold_price": 2.00
+      },
+      {
+        "name": "Naman Dhir",
+        "role": "All-rounder",
+        "country": "India",
+        "overseas": false,
+        "base_price": 0.30,
+        "sold_price": 0.50
+      },
+      {
+        "name": "Quinton de Kock",
+        "role": "Wicketkeeper",
+        "country": "South Africa",
+        "overseas": true,
+        "base_price": 2.00,
+        "sold_price": 12.25
+      },
+      {
+        "name": "Raghu Sharma",
+        "role": "Bowler",
+        "country": "India",
+        "overseas": false,
+        "base_price": 0.30,
+        "sold_price": 0.30
+      },
+      {
+        "name": "Raj Angad Bawa",
+        "role": "All-rounder",
+        "country": "India",
+        "overseas": false,
+        "base_price": 0.30,
+        "sold_price": 0.30
+      },
+      {
+        "name": "Rohit Sharma",
+        "role": "Batter",
+        "country": "India",
+        "overseas": false,
+        "base_price": null,
+        "sold_price": 16.30
+      },
+      {
+        "name": "Ryan Rickelton",
+        "role": "Wicketkeeper",
+        "country": "South Africa",
+        "overseas": true,
+        "base_price": 1.00,
+        "sold_price": 1.00
+      },
+      {
+        "name": "Shardul Thakur",
+        "role": "All-rounder",
+        "country": "India",
+        "overseas": false,
+        "base_price": 2.00,
+        "sold_price": 6.00
+      },
+      {
+        "name": "Sherfane Rutherford",
+        "role": "Batter",
+        "country": "West Indies",
+        "overseas": true,
+        "base_price": 1.50,
+        "sold_price": 2.60
+      },
+      {
+        "name": "Suryakumar Yadav",
+        "role": "Batter",
+        "country": "India",
+        "overseas": false,
+        "base_price": null,
+        "sold_price": 16.35
+      },
+      {
+        "name": "Tilak Varma",
+        "role": "Batter",
+        "country": "India",
+        "overseas": false,
+        "base_price": null,
+        "sold_price": 8.00
+      },
+      {
+        "name": "Will Jacks",
+        "role": "All-rounder",
+        "country": "England",
+        "overseas": true,
+        "base_price": 2.00,
+        "sold_price": 5.25
+      }
+    ]
+  },
+  {
+    "team_code": "PBKS",
+    "name": "Punjab Kings",
+    "purse": 18.60,
+    "manager_username": null,
+    "manager_id": null,
+    "players": [
+      {
+        "name": "Azmatullah Omarzai",
+        "role": "All-rounder",
+        "country": "Afghanistan",
+        "overseas": true,
+        "base_price": 1.00,
+        "sold_price": 2.40
+      },
+      {
+        "name": "Ben Dwarshuis",
+        "role": "Bowler",
+        "country": "Australia",
+        "overseas": true,
+        "base_price": 0.75,
+        "sold_price": 0.75
+      },
+      {
+        "name": "Cooper Connolly",
+        "role": "All-rounder",
+        "country": "Australia",
+        "overseas": true,
+        "base_price": 0.75,
+        "sold_price": 0.75
+      },
+      {
+        "name": "Hardik Pandya",
+        "role": "All-rounder",
+        "country": "India",
+        "overseas": false,
+        "base_price": null,
+        "sold_price": 18.00
+      },
+      {
+        "name": "Harnoor Pannu",
+        "role": "Batter",
+        "country": "India",
+        "overseas": false,
+        "base_price": 0.30,
+        "sold_price": 0.30
+      },
+      {
+        "name": "Harpreet Brar",
+        "role": "Bowler",
+        "country": "India",
+        "overseas": false,
+        "base_price": 0.50,
+        "sold_price": 1.50
+      },
+      {
+        "name": "Marco Jansen",
+        "role": "All-rounder",
+        "country": "South Africa",
+        "overseas": true,
+        "base_price": null,
+        "sold_price": 7.00
+      },
+      {
+        "name": "Marcus Stoinis",
+        "role": "All-rounder",
+        "country": "Australia",
+        "overseas": true,
+        "base_price": 2.00,
+        "sold_price": 11.00
+      },
+      {
+        "name": "Musheer Khan",
+        "role": "All-rounder",
+        "country": "India",
+        "overseas": false,
+        "base_price": 0.30,
+        "sold_price": 0.30
+      },
+      {
+        "name": "Prabhsimran Singh",
+        "role": "Wicketkeeper",
+        "country": "India",
+        "overseas": false,
+        "base_price": null,
+        "sold_price": 4.00
+      },
+      {
+        "name": "Priyansh Arya",
+        "role": "Batter",
+        "country": "India",
+        "overseas": false,
+        "base_price": 0.30,
+        "sold_price": 0.30
+      },
+      {
+        "name": "Shashank Singh",
+        "role": "Batter",
+        "country": "India",
+        "overseas": false,
+        "base_price": null,
+        "sold_price": 5.50
+      },
+      {
+        "name": "Shreyas Iyer",
+        "role": "Batter",
+        "country": "India",
+        "overseas": false,
+        "base_price": 2.00,
+        "sold_price": 26.75
+      },
+      {
+        "name": "Suryansh Shedge",
+        "role": "All-rounder",
+        "country": "India",
+        "overseas": false,
+        "base_price": 0.30,
+        "sold_price": 0.30
+      },
+      {
+        "name": "Vishnu Vinod",
+        "role": "Wicketkeeper",
+        "country": "India",
+        "overseas": false,
+        "base_price": 0.30,
+        "sold_price": 0.30
+      },
+      {
+        "name": "Vyshak Vijaykumar",
+        "role": "Bowler",
+        "country": "India",
+        "overseas": false,
+        "base_price": 0.30,
+        "sold_price": 0.30
+      },
+      {
+        "name": "Xavier Bartlett",
+        "role": "Bowler",
+        "country": "Australia",
+        "overseas": true,
+        "base_price": 0.75,
+        "sold_price": 1.50
+      },
+      {
+        "name": "Yash Thakur",
+        "role": "Bowler",
+        "country": "India",
+        "overseas": false,
+        "base_price": 0.30,
+        "sold_price": 0.30
+      },
+      {
+        "name": "Yuzvendra Chahal",
+        "role": "Bowler",
+        "country": "India",
+        "overseas": false,
+        "base_price": 2.00,
+        "sold_price": 18.00
+      }
+    ]
+  },
+  {
+    "team_code": "RR",
+    "name": "Rajasthan Royals",
+    "purse": 27.05,
+    "manager_username": null,
+    "manager_id": null,
+    "players": [
+      {
+        "name": "Aman Rao Perala",
+        "role": "Batter",
+        "country": "India",
+        "overseas": false,
+        "base_price": 0.30,
+        "sold_price": 0.30
+      },
+      {
+        "name": "Brijesh Sharma",
+        "role": "Bowler",
+        "country": "India",
+        "overseas": false,
+        "base_price": 0.30,
+        "sold_price": 0.30
+      },
+      {
+        "name": "Dasun Shanaka",
+        "role": "All-rounder",
+        "country": "Sri Lanka",
+        "overseas": true,
+        "base_price": 0.75,
+        "sold_price": 0.75
+      },
+      {
+        "name": "Dhruv Jurel",
+        "role": "Wicketkeeper",
+        "country": "India",
+        "overseas": false,
+        "base_price": null,
+        "sold_price": 14.00
+      },
+      {
+        "name": "Donovan Ferreira",
+        "role": "Wicketkeeper",
+        "country": "South Africa",
+        "overseas": true,
+        "base_price": 0.75,
+        "sold_price": 0.75
+      },
+      {
+        "name": "Jofra Archer",
+        "role": "Bowler",
+        "country": "England",
+        "overseas": true,
+        "base_price": 2.00,
+        "sold_price": 12.50
+      },
+      {
+        "name": "Lhuan-dre Pretorius",
+        "role": "Wicketkeeper",
+        "country": "South Africa",
+        "overseas": true,
+        "base_price": 0.75,
+        "sold_price": 0.75
+      },
+      {
+        "name": "Manimaran Siddharth",
+        "role": "Bowler",
+        "country": "India",
+        "overseas": false,
+        "base_price": null,
+        "sold_price": 0.75
+      },
+      {
+        "name": "Mohammed Shami",
+        "role": "Bowler",
+        "country": "India",
+        "overseas": false,
+        "base_price": null,
+        "sold_price": 8.00
+      },
+      {
+        "name": "Nandre Burger",
+        "role": "Bowler",
+        "country": "South Africa",
+        "overseas": true,
+        "base_price": 0.75,
+        "sold_price": 0.75
+      },
+      {
+        "name": "Ravi Bishnoi",
+        "role": "Bowler",
+        "country": "India",
+        "overseas": false,
+        "base_price": null,
+        "sold_price": 7.20
+      },
+      {
+        "name": "Ravindra Jadeja",
+        "role": "All-rounder",
+        "country": "India",
+        "overseas": false,
+        "base_price": 2.00,
+        "sold_price": 14.00
+      },
+      {
+        "name": "Riyan Parag",
+        "role": "All-rounder",
+        "country": "India",
+        "overseas": false,
+        "base_price": null,
+        "sold_price": 14.00
+      },
+      {
+        "name": "Sandeep Sharma",
+        "role": "Bowler",
+        "country": "India",
+        "overseas": false,
+        "base_price": null,
+        "sold_price": 4.00
+      },
+      {
+        "name": "Shubham Dubey",
+        "role": "Batter",
+        "country": "India",
+        "overseas": false,
+        "base_price": 0.30,
+        "sold_price": 0.30
+      },
+      {
+        "name": "Sushant Mishra",
+        "role": "Bowler",
+        "country": "India",
+        "overseas": false,
+        "base_price": 0.30,
+        "sold_price": 0.30
+      },
+      {
+        "name": "Vaibhav Sooryavanshi",
+        "role": "Batter",
+        "country": "India",
+        "overseas": false,
+        "base_price": 0.30,
+        "sold_price": 1.10
+      },
+      {
+        "name": "Yash Raj Punja",
+        "role": "Bowler",
+        "country": "India",
+        "overseas": false,
+        "base_price": 0.30,
+        "sold_price": 0.30
+      },
+      {
+        "name": "Yashasvi Jaiswal",
+        "role": "Batter",
+        "country": "India",
+        "overseas": false,
+        "base_price": null,
+        "sold_price": 18.00
+      }
+    ]
+  },
+  {
+    "team_code": "RCB",
+    "name": "Royal Challengers Bengaluru",
+    "purse": 14.15,
+    "manager_username": null,
+    "manager_id": null,
+    "players": [
+      {
+        "name": "Abhinandan Singh",
+        "role": "Bowler",
+        "country": "India",
+        "overseas": false,
+        "base_price": 0.30,
+        "sold_price": 0.30
+      },
+      {
+        "name": "Bhuvneshwar Kumar",
+        "role": "Bowler",
+        "country": "India",
+        "overseas": false,
+        "base_price": 2.00,
+        "sold_price": 10.75
+      },
+      {
+        "name": "Devdutt Padikkal",
+        "role": "Batter",
+        "country": "India",
+        "overseas": false,
+        "base_price": 2.00,
+        "sold_price": 2.00
+      },
+      {
+        "name": "Jacob Duffy",
+        "role": "Bowler",
+        "country": "New Zealand",
+        "overseas": true,
+        "base_price": 0.75,
+        "sold_price": 0.75
+      },
+      {
+        "name": "Jitesh Sharma",
+        "role": "Wicketkeeper",
+        "country": "India",
+        "overseas": false,
+        "base_price": 2.00,
+        "sold_price": 11.00
+      },
+      {
+        "name": "Jordan Cox",
+        "role": "Wicketkeeper",
+        "country": "England",
+        "overseas": true,
+        "base_price": 1.00,
+        "sold_price": 1.00
+      },
+      {
+        "name": "Josh Hazlewood",
+        "role": "Bowler",
+        "country": "Australia",
+        "overseas": true,
+        "base_price": 2.00,
+        "sold_price": 12.50
+      },
+      {
+        "name": "Kanishk Chouhan",
+        "role": "All-rounder",
+        "country": "India",
+        "overseas": false,
+        "base_price": 0.30,
+        "sold_price": 0.30
+      },
+      {
+        "name": "Krunal Pandya",
+        "role": "All-rounder",
+        "country": "India",
+        "overseas": false,
+        "base_price": 2.00,
+        "sold_price": 5.75
+      },
+      {
+        "name": "Nuwan Thushara",
+        "role": "Bowler",
+        "country": "Sri Lanka",
+        "overseas": true,
+        "base_price": 1.50,
+        "sold_price": 1.50
+      },
+      {
+        "name": "Phil Salt",
+        "role": "Wicketkeeper",
+        "country": "England",
+        "overseas": true,
+        "base_price": 2.00,
+        "sold_price": 11.50
+      },
+      {
+        "name": "Rajat Patidar",
+        "role": "Batter",
+        "country": "India",
+        "overseas": false,
+        "base_price": null,
+        "sold_price": 11.00
+      },
+      {
+        "name": "Rasikh Dar",
+        "role": "Bowler",
+        "country": "India",
+        "overseas": false,
+        "base_price": 0.30,
+        "sold_price": 6.00
+      },
+      {
+        "name": "Romario Shepherd",
+        "role": "All-rounder",
+        "country": "West Indies",
+        "overseas": true,
+        "base_price": 1.50,
+        "sold_price": 1.50
+      },
+      {
+        "name": "Suyash Sharma",
+        "role": "Bowler",
+        "country": "India",
+        "overseas": false,
+        "base_price": 0.30,
+        "sold_price": 0.30
+      },
+      {
+        "name": "Tim David",
+        "role": "Batter",
+        "country": "Australia",
+        "overseas": true,
+        "base_price": 2.00,
+        "sold_price": 3.00
+      },
+      {
+        "name": "Venkatesh Iyer",
+        "role": "All-rounder",
+        "country": "India",
+        "overseas": false,
+        "base_price": 2.00,
+        "sold_price": 23.75
+      },
+      {
+        "name": "Vicky Ostwal",
+        "role": "Bowler",
+        "country": "India",
+        "overseas": false,
+        "base_price": 0.30,
+        "sold_price": 0.30
+      },
+      {
+        "name": "Virat Kohli",
+        "role": "Batter",
+        "country": "India",
+        "overseas": false,
+        "base_price": null,
+        "sold_price": 21.00
+      },
+      {
+        "name": "Yash Dayal",
+        "role": "Bowler",
+        "country": "India",
+        "overseas": false,
+        "base_price": null,
+        "sold_price": 5.00
+      }
+    ]
+  },
+  {
+    "team_code": "SRH",
+    "name": "Sunrisers Hyderabad",
+    "purse": 40.15,
+    "manager_username": null,
+    "manager_id": null,
+    "players": [
+      {
+        "name": "Abhishek Sharma",
+        "role": "All-rounder",
+        "country": "India",
+        "overseas": false,
+        "base_price": null,
+        "sold_price": 14.00
+      },
+      {
+        "name": "Aniket Verma",
+        "role": "Batter",
+        "country": "India",
+        "overseas": false,
+        "base_price": 0.30,
+        "sold_price": 0.30
+      },
+      {
+        "name": "Brydon Carse",
+        "role": "All-rounder",
+        "country": "England",
+        "overseas": true,
+        "base_price": 1.00,
+        "sold_price": 1.00
+      },
+      {
+        "name": "Eshan Malinga",
+        "role": "Bowler",
+        "country": "Sri Lanka",
+        "overseas": true,
+        "base_price": 0.30,
+        "sold_price": 0.30
+      },
+      {
+        "name": "Harsh Dubey",
+        "role": "All-rounder",
+        "country": "India",
+        "overseas": false,
+        "base_price": 0.30,
+        "sold_price": 0.30
+      },
+      {
+        "name": "Heinrich Klaasen",
+        "role": "Wicketkeeper",
+        "country": "South Africa",
+        "overseas": true,
+        "base_price": null,
+        "sold_price": 23.00
+      },
+      {
+        "name": "Ishan Kishan",
+        "role": "Wicketkeeper",
+        "country": "India",
+        "overseas": false,
+        "base_price": 2.00,
+        "sold_price": 11.25
+      },
+      {
+        "name": "Khaleel Ahmed",
+        "role": "Bowler",
+        "country": "India",
+        "overseas": false,
+        "base_price": null,
+        "sold_price": 4.80
+      },
+      {
+        "name": "Krains Fuletra",
+        "role": "All-rounder",
+        "country": "India",
+        "overseas": false,
+        "base_price": 0.30,
+        "sold_price": 0.30
+      },
+      {
+        "name": "Nathan Ellis",
+        "role": "Bowler",
+        "country": "Australia",
+        "overseas": true,
+        "base_price": null,
+        "sold_price": 2.00
+      },
+      {
+        "name": "Nitish Kumar Reddy",
+        "role": "All-rounder",
+        "country": "India",
+        "overseas": false,
+        "base_price": null,
+        "sold_price": 6.00
+      },
+      {
+        "name": "Pat Cummins",
+        "role": "Bowler",
+        "country": "Australia",
+        "overseas": true,
+        "base_price": null,
+        "sold_price": 18.00
+      },
+      {
+        "name": "Praful Hinge",
+        "role": "Bowler",
+        "country": "India",
+        "overseas": false,
+        "base_price": 0.30,
+        "sold_price": 0.30
+      },
+      {
+        "name": "Sakib Hussain",
+        "role": "Bowler",
+        "country": "India",
+        "overseas": false,
+        "base_price": 0.30,
+        "sold_price": 0.30
+      },
+      {
+        "name": "Salil Arora",
+        "role": "Wicketkeeper",
+        "country": "India",
+        "overseas": false,
+        "base_price": 0.30,
+        "sold_price": 0.30
+      },
+      {
+        "name": "Shivang Kumar",
+        "role": "All-rounder",
+        "country": "India",
+        "overseas": false,
+        "base_price": 0.30,
+        "sold_price": 0.30
+      },
+      {
+        "name": "Smaran Ravichandran",
+        "role": "Batter",
+        "country": "India",
+        "overseas": false,
+        "base_price": 0.30,
+        "sold_price": 0.30
+      },
+      {
+        "name": "T. Natarajan",
+        "role": "Bowler",
+        "country": "India",
+        "overseas": false,
+        "base_price": null,
+        "sold_price": 5.00
+      }
+    ]
+  }
+]
