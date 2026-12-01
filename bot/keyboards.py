@@ -89,9 +89,16 @@ sets_home_keyboard = InlineKeyboardMarkup(
                 text="🦁 LEGENDS AUCTION",
                 callback_data="legends_auction"
             )
+        ],
+        [
+            InlineKeyboardButton(
+                text="⚡ MINI AUCTION 27",
+                callback_data="mini_auction"
+            )
         ]
     ]
 )
+
 
 #======= DM BUTTON=====
 
@@ -113,14 +120,18 @@ group_start_keyboard = InlineKeyboardMarkup(
     inline_keyboard=[
         [
             InlineKeyboardButton(
-                text="📣 MEGA AUCTION",
+                text="📣 Mega Auction",
                 callback_data="start_mega_auction"
+            ),
+            InlineKeyboardButton(
+                text="👑 Legends Auction",
+                callback_data="start_legends_auction"
             )
         ],
         [
             InlineKeyboardButton(
-                text="🦁 LEGENDS AUCTION",
-                callback_data="start_legends_auction"
+                text="⚡ Mini Auction 27",
+                callback_data="start_mini_auction"
             )
         ]
     ]
